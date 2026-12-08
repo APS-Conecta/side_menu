@@ -17,8 +17,8 @@ packer's default excludes over this tree.
   the installer writes — `occ config:app:set side_menu background-color` — never a patch here.
 - Never add a `package.json`: it would turn the shipped bundle into a lie, and the packer
   refuses it beside `shipped-bundle`.
-- `src/` must stay upstream's 6.0.1 bytes while nothing builds it: the release packs `js/`,
-  the shipped bundle, and drops `src/`, so an edit there never reaches the app.
+- `src/` must stay upstream's 6.0.1 bytes while nothing builds it: an edit there never reaches
+  the shipped bundle.
 - Never add `appinfo/signature.json`: a release never carries an upstream code signature, and
   the installer refuses one that does.
 - The tag must equal `v` + the `<version>` in `appinfo/info.xml`, dotted numbers, monotonically
