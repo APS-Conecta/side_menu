@@ -2,6 +2,15 @@
 
 Upstream's own changelog follows below the line, verbatim. This fork's entries sit above it.
 
+## [Unreleased] (APS Conecta)
+
+### Fixed
+
+- Upstream is reachable: gitnet.fr's API answers for `deblan/side_menu` and lists 6.1.0 and
+  6.2.0 after 6.0.1 (measured 2026-12-08 05:25 UTC). AGENTS.md, CONTEXT.md and
+  release.yml's header state it, with what this repo carries: upstream 6.0.1's frontend plus
+  APS's own `lib/` changes (#6).
+
 ## 6.0.1 — the repo's seed (APS Conecta)
 
 The first APS Conecta release, and the bytes the repo starts from: upstream's 6.0.1 tarball,
