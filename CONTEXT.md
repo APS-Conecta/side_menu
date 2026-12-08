@@ -1,7 +1,7 @@
 # side_menu
 
 The suite's side menu, as a vendored fork of Simon Vieille's Custom menu. This glossary fixes
-the words; decisions live in the instalador repo's [ADRs](https://github.com/APS-Conecta/instalador/tree/main/docs/adr).
+the words; decisions live in the instalador repo's ADRs.
 
 **Vendored fork**:
 An app whose source of truth is a tarball we fetched and now own, because upstream is
