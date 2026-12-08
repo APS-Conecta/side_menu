@@ -17,7 +17,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 <template>
   <button
     class="cm-opener cm-closer"
-    :aria-label="t('side_menu', 'Close the menu')"
+    :arial-label="t('side_menu', 'Close the menu')"
     @click="$emit('click')"
   >
     <span>{{ t('side_menu', 'Close the menu') }}</span>

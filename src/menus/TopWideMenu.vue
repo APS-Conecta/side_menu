@@ -79,7 +79,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { ref, useTemplateRef, onMounted, watch } from 'vue'
 import { useNavStore } from '../store/nav.js'
 import { useConfigStore } from '../store/config.js'
 import { getActiveAppId } from '../lib/app.js'
@@ -110,7 +110,6 @@ const search = ref('')
 const openerHover = ref(false)
 const menu = useTemplateRef('menu')
 const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
-let onMouseLeave = null
 
 watch(
   () => open,
@@ -132,14 +131,7 @@ onMounted(async () => {
   activeApp.value = getActiveAppId()
 
   if (openerHover.value) {
-    onMouseLeave = () => emit('close')
-    menu.value.addEventListener('mouseleave', onMouseLeave)
-  }
-})
-
-onBeforeUnmount(() => {
-  if (menu.value && onMouseLeave !== null) {
-    menu.value.removeEventListener('mouseleave', onMouseLeave)
+    menu.value.addEventListener('mouseleave', () => emit('close'))
   }
 })
 </script>
