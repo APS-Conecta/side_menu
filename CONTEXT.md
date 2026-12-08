@@ -1,7 +1,7 @@
 # side_menu
 
 The suite's side menu, as a vendored fork of Simon Vieille's Custom menu. This glossary fixes
-the words; decisions live in the instalador repo's ADRs.
+the words.
 
 **Vendored fork**:
 An app whose source of truth is a tarball we fetched and now own, because upstream is
@@ -16,9 +16,9 @@ accepts it only for this repo's `shipped-bundle: true`, and never beside a `pack
 _Avoid_: committed bundle, vendored dist
 
 **The freeze**:
-The period upstream was unreachable (since 2026-08-13, instalador #169), during which the suite
-carried the 6.0.1 tarball baked into its images. This repo ends the freeze's cost: the app now
-updates by release from here, whether or not gitnet.fr returns.
+The period upstream was unreachable (since 2026-08-13), during which the suite carried the
+6.0.1 tarball baked into its images. The suite installs Custom menu from the Nextcloud app store
+(gestion-aio@02cde2f `aps/provisionador/apps.json:10`), not from this repo's releases.
 
 **Branding as configuration**:
 The suite's violet menu background, written by the installer as app configuration
