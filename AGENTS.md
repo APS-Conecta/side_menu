@@ -3,10 +3,13 @@
 ## What this repo is
 
 A **vendored fork**: side_menu ("Custom menu"), Simon Vieille's Nextcloud app, seeded from
-upstream's AGPL 6.0.1 tarball because its only source — gitnet.fr — is unreachable. There is no
+upstream's AGPL 6.0.1 tarball. Upstream is reachable at gitnet.fr (`deblan/side_menu`, its API
+measured 2026-12-08 05:25 UTC) and lists 6.1.0 and 6.2.0 after 6.0.1; neither is merged here.
+This repo carries upstream 6.0.1's frontend plus APS's own `lib/` changes (6.0.2). There is no
 build manifest and nothing here is built: the `js/` bundle ships as committed bytes (the shared
-release workflow's one `shipped-bundle` caller), `src/` is upstream's frontend source kept for
-reading, and the release tarball is the packer's default excludes over this tree.
+release workflow's one `shipped-bundle` caller), `src/` is upstream's 6.0.1 frontend source with
+APS's 6.0.2 edits that `js/` does not include, kept for reading, and the release tarball is the
+packer's default excludes over this tree.
 
 - Change the app by committing to this tree; the suite installs Custom menu from the
   Nextcloud app store, not from this repo's releases (gestion-aio@02cde2f
