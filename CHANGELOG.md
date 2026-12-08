@@ -4,14 +4,32 @@ Upstream's own changelog follows below the line, verbatim. This fork's entries s
 
 ## [Unreleased] (APS Conecta)
 
+## 6.2.1 — upstream 6.2.0 (APS Conecta)
+
+Ships upstream's 6.2.0 release tarball (its changes are upstream's 6.1.0 and 6.2.0 entries
+below the line) plus APS's own `lib/` changes. The frontend (`js/`) is 6.2.0's bundle and
+`src/` is 6.2.0's frontend source, byte for byte; `appinfo/info.xml` keeps 6.2.0's Nextcloud
+range, 34 to 35 (#13).
+
+### Changed
+
+- Every PHP file under `lib/` declares `strict_types=1`, and every `in_array` call under `lib/`
+  compares strictly, the three that 6.2.0 adds to `AdminSettingController::configuration`
+  included (#13).
+- `AppController`, `CoreController` and `NavController` take `IUserSession` through their
+  constructors instead of `\OC::$server`; `NavController` drops its unused `OC\URLGenerator`.
+- `AdminSettingController` and `PersonalSettingController` type `$appName` as `string`, and
+  `PersonalSettingController::valueSet` types `$name` and `$value` as `string`.
+- `AppRepository` finds each app's place in the order with a strict `array_search`, and
+  compares names with `strcmp` when either app has none.
+
 ### Fixed
 
-- Upstream is reachable: gitnet.fr's API answers for `deblan/side_menu` and lists 6.1.0 and
-  6.2.0 after 6.0.1 (measured 2026-12-08 05:25 UTC). AGENTS.md, CONTEXT.md and
-  release.yml's header state it, with what this repo carries: upstream 6.0.1's frontend plus
-  APS's own `lib/` changes (#6).
-- `src/` is upstream's 6.0.1 frontend source, byte for byte as its tarball carries it, so it
-  agrees with the shipped `js/` bundle; AGENTS.md and the landing page say so (#5).
+- With no signed-in user, `AppController` redirects to Files, and `PersonalSettingController`'s
+  `valueSet` and `configuration` answer with an empty JSON array.
+- AGENTS.md, CONTEXT.md, release.yml's header and the landing page state what this repo
+  carries: upstream 6.2.0 plus APS's own `lib/` changes, with upstream reachable at gitnet.fr
+  (#5, #6, #13).
 
 ## 6.0.2 — strict `lib/` (APS Conecta)
 
@@ -45,6 +63,27 @@ suite.
 ---
 
 ## [Unreleased]
+
+## 6.2.0
+
+### Added
+
+- feat(app): add compatibility with Nextcloud 35
+
+### Fixed
+
+- fix #510 #417: [Bug] Styling of the icon labels and overflow icon is not correct
+
+## 6.1.0
+
+### Added
+
+- feat: add search toggle option (fix #509)
+
+### Fixed
+
+- fix #510: [Bug] Styling of the icon labels and overflow icon is not correct
+- fix #462: [Bug] Burger menu in settings is hidden with "Always displayed" on mobile device
 
 ## 6.0.1
 

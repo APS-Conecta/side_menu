@@ -99,6 +99,7 @@ class AdminSettingController extends Controller
             'use-avatar',
             'add-logo-link',
             'show-settings',
+            'show-search-form',
             'loader-enabled',
             'always-displayed',
             'enabled',
@@ -139,6 +140,7 @@ class AdminSettingController extends Controller
             'use-avatar' => '0',
             'add-logo-link' => '1',
             'show-settings' => '0',
+            'show-search-form' => '1',
             'loader-enabled' => '1',
             'always-displayed' => '0',
             'enabled' => '1',
@@ -208,7 +210,17 @@ class AdminSettingController extends Controller
         }
 
         foreach ($defaults as $key => $default) {
-            if (!array_key_exists($key, $config)) {
+            if (array_key_exists($key, $config)) {
+                continue;
+            }
+
+            if (in_array($key, $booleans, true)) {
+                $config[$key] = $default === '1';
+            } elseif (in_array($key, $arrays, true)) {
+                $config[$key] = json_decode($default);
+            } elseif (in_array($key, $integers, true)) {
+                $config[$key] = (int) $default;
+            } else {
                 $config[$key] = $default;
             }
         }

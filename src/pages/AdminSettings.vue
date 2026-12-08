@@ -29,6 +29,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
       />
     </NcAppNavigation>
     <NcAppContent class="cm-settings cm-settings--nav">
+      <button @click="toggleNav" class="cm-settings-nav-toggle">{{ trans('Toggle menu') }}</button>
+
       <SettingsSection :hidden="section !== 'panel'">
         <SectionTitle label="Panel" />
 
@@ -78,6 +80,15 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
           />
           <SettingValue>
             <FormYesNo v-model="config['show-settings']" />
+          </SettingValue>
+        </SettingItem>
+        <SettingItem :disabled="config['always-displayed']">
+          <SettingLabel
+            label="Show the search form"
+            :middle="true"
+          />
+          <SettingValue>
+            <FormYesNo v-model="config['show-search-form']" />
           </SettingValue>
         </SettingItem>
         <SettingItem>
@@ -617,6 +628,10 @@ const filterConfig = (value) => {
   }
 
   return result
+}
+
+const toggleNav = () => {
+  document.querySelector('.cm-settings-nav .app-navigation-toggle-wrapper > button').click()
 }
 
 onMounted(async () => {
