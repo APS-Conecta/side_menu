@@ -19,9 +19,10 @@ packer's default excludes over this tree.
   refuses it beside `shipped-bundle`.
 - `src/` must stay upstream's 6.0.1 bytes while nothing builds it: an edit there never reaches
   the shipped bundle.
-- Never add `appinfo/signature.json`: a release never carries an upstream code signature, and
-  the packer refuses a tarball that carries one (APS-Conecta/.github@064711d
-  `scripts/pack-app.sh:115-116`).
+- Never add `appinfo/signature.json`: a release never carries an upstream code signature. The
+  packer's default excludes drop it from this repo's tarball (APS-Conecta/.github@064711d
+  `scripts/pack-app.sh:72`), and the packer refuses a tarball that still carries one
+  (`scripts/pack-app.sh:115-116`).
 - The tag must equal `v` + the `<version>` in `appinfo/info.xml`, dotted numbers, monotonically
   increasing (the release workflow marks a release latest only when its tag sorts highest by
   version, APS-Conecta/.github@064711d `.github/workflows/app-release.yml:180-182`).
