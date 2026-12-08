@@ -15,27 +15,21 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-const waitContainer = async (selector, { timeoutMs = 10000, intervalMs = 50 } = {}) => {
-  return new Promise((resolve, reject) => {
-    const startTime = Date.now()
-
+const waitContainer = async (selector) => {
+  return new Promise((resolve) => {
     const execute = () => {
       const container = document.querySelector(selector)
 
       if (container) {
         resolve(container)
-        return
+      } else {
+        setTimeout(() => {
+          execute(selector)
+        }, 50)
       }
-
-      if (Date.now() - startTime >= timeoutMs) {
-        reject(new Error(`Container not found for selector "${selector}"`))
-        return
-      }
-
-      setTimeout(execute, intervalMs)
     }
 
-    execute()
+    execute(selector)
   })
 }
 

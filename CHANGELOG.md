@@ -10,6 +10,29 @@ Upstream's own changelog follows below the line, verbatim. This fork's entries s
   6.2.0 after 6.0.1 (measured 2026-12-08 05:25 UTC). AGENTS.md, CONTEXT.md and
   release.yml's header state it, with what this repo carries: upstream 6.0.1's frontend plus
   APS's own `lib/` changes (#6).
+- `src/` is upstream's 6.0.1 frontend source, byte for byte as its tarball carries it, so it
+  agrees with the shipped `js/` bundle; AGENTS.md and the landing page say so (#5).
+
+## 6.0.2 — strict `lib/` (APS Conecta)
+
+Ships APS's own `lib/` changes over 6.0.1; the frontend (`js/`) is 6.0.1's bundle, byte for
+byte.
+
+### Changed
+
+- Every PHP file under `lib/` declares `strict_types=1`, and every `in_array` call under `lib/`
+  compares strictly.
+- `AppController`, `CoreController` and `NavController` take `IUserSession` through their
+  constructors instead of `\OC::$server`; `NavController` drops its unused `OC\URLGenerator`.
+- `AdminSettingController` and `PersonalSettingController` type `$appName` as `string`, and
+  `PersonalSettingController::valueSet` types `$name` and `$value` as `string`.
+- `AppRepository` finds each app's place in the order with a strict `array_search`, and
+  compares names with `strcmp` when either app has none.
+
+### Fixed
+
+- With no signed-in user, `AppController` redirects to Files, and `PersonalSettingController`'s
+  `valueSet` and `configuration` answer with an empty JSON array.
 
 ## 6.0.1 — the repo's seed (APS Conecta)
 

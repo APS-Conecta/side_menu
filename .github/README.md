@@ -27,7 +27,7 @@ side_menu/
 ├── l10n/         traducciones de la interfaz
 ├── lib/          servidor en PHP: controladores, servicios y ajustes
 ├── screenshots/  capturas del original
-├── src/          fuente de la interfaz, con cambios de 6.0.2 que js/ no incluye; no se publica
+├── src/          fuente de la interfaz del original 6.0.1, la misma versión que js/; no se publica
 ├── templates/    plantillas PHP de la hoja de estilos y de los formularios de ajustes
 ├── vendor/       biblioteca html5sortable, tal como venía en el paquete del original
 ├── AGENTS.md     reglas de trabajo para agentes, en inglés
