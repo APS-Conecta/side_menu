@@ -2,9 +2,9 @@
 #
 # The work lives in the org's shared workflow (APS-Conecta/.github), pinned by commit SHA, so
 # the signing and packing rules are written once for every app. This is the org's one
-# `shipped-bundle` caller: the repo carries upstream 6.0.1's built frontend plus APS's own lib/
-# changes and no build manifest (upstream, gitnet.fr deblan/side_menu, is reachable and lists
-# 6.1.0 and 6.2.0, neither merged here; its API measured 2026-12-08 05:25 UTC), so the js/
+# `shipped-bundle` caller: the repo carries upstream 6.2.0's built frontend plus APS's own lib/
+# changes and no build manifest (upstream, gitnet.fr deblan/side_menu, is reachable and 6.2.0 is
+# its newest release, merged here; its API measured 2026-12-08 18:02 UTC), so the js/
 # bundle ships as committed bytes, the build is a no-op, and the packer accepts the shipped
 # bundle for this caller alone (never beside a package.json). A v* tag must equal
 # v + the version in appinfo/info.xml; inside this repo's `release` environment (the app key's

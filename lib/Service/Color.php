@@ -34,7 +34,7 @@ class Color
             $adjustableLimit = $adjustPercent < 0 ? $color : 255 - $color;
             $adjustAmount = ceil($adjustableLimit * $adjustPercent);
 
-            $color = str_pad(dechex($color + $adjustAmount), 2, '0', STR_PAD_LEFT);
+            $color = str_pad(dechex((int) ($color + $adjustAmount)), 2, '0', STR_PAD_LEFT);
         }
 
         return '#'.implode($hexCode);

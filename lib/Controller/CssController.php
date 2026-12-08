@@ -89,7 +89,7 @@ class CssController extends Controller
         $backgroundColor = $this->config->getAppValue('background-color', $darkenPrimaryColor);
         $backgroundColorTo = $this->config->getAppValue('background-color-to', $darkenPrimaryColor);
         $opacity = $this->config->getAppValueInt('background-color-opacity', '100');
-        $backgroundOpacity = dechex($opacity * 255 / 100);
+        $backgroundOpacity = dechex((int) ($opacity * 255 / 100));
 
         $backgroundColor .= $backgroundOpacity;
         $backgroundColorTo .= $backgroundOpacity;
@@ -97,7 +97,7 @@ class CssController extends Controller
         $darkBackgroundColor = $this->config->getAppValue('dark-mode-background-color', $darkenPrimaryColor);
         $darkBackgroundColorTo = $this->config->getAppValue('dark-mode-background-color-to', $darkenPrimaryColor);
         $darkOpacity = $this->config->getAppValueInt('dark-mode-background-color-opacity', '100');
-        $darkBackgroundOpacity = dechex($opacity * 255 / 100);
+        $darkBackgroundOpacity = dechex((int) ($opacity * 255 / 100));
 
         $darkBackgroundColor .= $darkBackgroundOpacity;
         $darkBackgroundColorTo .= $darkBackgroundOpacity;
