@@ -8,8 +8,9 @@ build manifest and nothing here is built: the `js/` bundle ships as committed by
 release workflow's one `shipped-bundle` caller), `src/` is upstream's frontend source kept for
 reading, and the release tarball is the packer's default excludes over this tree.
 
-- Change the app by committing to this tree; the suite installs only from this repo's signed
-  releases (ADR-0017 in the instalador repo). Branding (the violet background) is configuration
+- Change the app by committing to this tree; the suite installs Custom menu from the
+  Nextcloud app store, not from this repo's releases (gestion-aio@02cde2f
+  `aps/provisionador/apps.json:10`). Branding (the violet background) is configuration
   the installer writes — `occ config:app:set side_menu background-color` — never a patch here.
 - Never add a `package.json`: it would turn the shipped bundle into a lie, and the packer
   refuses it beside `shipped-bundle`.
@@ -26,4 +27,4 @@ GitHub Issues on `APS-Conecta/side_menu`, via the `gh` CLI.
 
 ### Domain docs
 
-[`CONTEXT.md`](CONTEXT.md) for the vocabulary; decisions live in the instalador repo's ADRs.
+[`CONTEXT.md`](CONTEXT.md) for the vocabulary.
