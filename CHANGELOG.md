@@ -27,6 +27,9 @@ range, 34 to 35 (#13).
 
 - With no signed-in user, `AppController` redirects to Files, and `PersonalSettingController`'s
   `valueSet` and `configuration` answer with an empty JSON array.
+- `Color::adjustBrightness` and `CssController::stylesheet` hand `dechex` an int under
+  `strict_types`, so `GET /css/stylesheet` and `GET /admin/config` answer 200 where 6.0.2
+  answered 500 (#13).
 - AGENTS.md, CONTEXT.md, release.yml's header and the landing page state what this repo
   carries: upstream 6.2.0 plus APS's own `lib/` changes, with upstream reachable at gitnet.fr
   (#5, #6, #13).
