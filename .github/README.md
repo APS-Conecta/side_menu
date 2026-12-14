@@ -19,9 +19,9 @@ Custom Menu, el menú lateral de Nextcloud de Simon Vieille, continuado como rep
 
 ```text
 side_menu/
-├── .github/      flujo de publicación (release.yml) y esta página
+├── .github/      flujos de publicación (release.yml) y de comprobación de las reglas de agentes (aps-agent-rules.yml), y esta página
 ├── appinfo/      manifiesto de la aplicación (info.xml)
-├── docs/         README del original, tal como venía en su paquete 6.2.0
+├── docs/         README del original, tal como venía en su paquete 6.2.0, y guías para agentes (agents/), en inglés
 ├── img/          íconos de la aplicación
 ├── js/           interfaz compilada del original 6.2.0, que se publica tal como está
 ├── l10n/         traducciones de la interfaz
@@ -44,7 +44,7 @@ side_menu/
 
 ## Instalación
 
-**En la suite:** [gestion-aio](https://github.com/APS-Conecta/gestion-aio) instala Custom Menu desde la tienda de aplicaciones de Nextcloud, no desde este repositorio, y le aplica el morado de la marca; [gestion-aio#199](https://github.com/APS-Conecta/gestion-aio/issues/199) cambia esa instalación a las versiones de este repositorio.
+**En la suite:** [gestion-aio](https://github.com/APS-Conecta/gestion-aio) instala Custom Menu desde las versiones de este repositorio y le aplica el morado de la marca.
 
 **En un Nextcloud 34 o 35 existente**, desde la última versión firmada de este repositorio:
 

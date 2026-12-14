@@ -4,6 +4,11 @@ Upstream's own changelog follows below the line, verbatim. This fork's entries s
 
 ## [Unreleased] (APS Conecta)
 
+### Fixed
+
+- AGENTS.md and the landing page say the suite installs Custom menu from this repo's releases
+  (#15).
+
 ## 6.2.1 — upstream 6.2.0 (APS Conecta)
 
 Ships upstream's 6.2.0 release tarball (its changes are upstream's 6.1.0 and 6.2.0 entries
