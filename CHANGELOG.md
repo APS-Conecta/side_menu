@@ -4,6 +4,13 @@ Upstream's own changelog follows below the line, verbatim. This fork's entries s
 
 ## [Unreleased] (APS Conecta)
 
+## 6.2.2 — upstream 6.2.0 (APS Conecta)
+
+### Changed
+
+- AGENTS.md opens with the org's shared agent rules, rendered again at later commits, `docs/agents/` holds the
+  guides rendered with them, and CI runs the org's agent rules check (#17, #18, #19).
+
 ### Fixed
 
 - AGENTS.md and the landing page say the suite installs Custom menu from this repo's releases
