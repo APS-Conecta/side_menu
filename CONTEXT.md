@@ -20,9 +20,8 @@ _Avoid_: committed bundle, vendored dist
 **The freeze**:
 The period from 2026-08-13 during which the suite carried the 6.0.1 tarball baked into its
 images, while upstream published 6.1.0 (2026-09-07) and 6.2.0 (2026-09-18) at gitnet.fr. The
-suite installs Custom menu from the Nextcloud app store (gestion-aio@02cde2f
-`aps/provisionador/apps.json:10`), not from this repo's releases, until
-APS-Conecta/gestion-aio#199 switches it to this repo's releases.
+suite installs Custom menu from this repo's releases (gestion-aio@9c784bf
+`aps/provisionador/apps.json:10`, `"source": "fork"`).
 
 **Branding as configuration**:
 The suite's violet menu background, written by the installer as app configuration
