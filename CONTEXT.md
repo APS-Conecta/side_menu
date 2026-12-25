@@ -5,17 +5,16 @@ the words.
 
 **Vendored fork**:
 An app whose source of truth is a tarball we fetched and now own: upstream's 6.2.0, which
-this repo carries with APS's own `lib/` changes. Upstream is reachable at gitnet.fr (its API
-measured 2026-12-08 18:02 UTC); 6.2.0, its newest release, is merged here. Not a git fork —
+this repo carries with APS's own `lib/` changes and the build setup of upstream's tag v6.2.0.
+Upstream is reachable at gitnet.fr (its API measured 2026-12-08 18:02 UTC). Not a git fork —
 the repo's history starts at the tarball, not at upstream's commits — and not a store app: the
 bytes are ours to change, released from this repo.
 _Avoid_: mirror (this repo changes, not reflects), fork of record
 
-**Shipped bundle**:
-The `js/` directory, committed. Upstream's tarball carries it built and carries no build
-manifest, so the release ships those bytes instead of building them; the shared workflow
-accepts it only for this repo's `shipped-bundle: true`, and never beside a `package.json`.
-_Avoid_: committed bundle, vendored dist
+**Bundle**:
+The `js/` directory: what the browser loads, built from `src/`. The release builds it before it
+packs, and git never holds it.
+_Avoid_: compiled assets
 
 **The freeze**:
 The period from 2026-08-13 during which the suite carried the 6.0.1 tarball baked into its
