@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 APS Conecta
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# What stays out of the release tarball. The org's packer (APS-Conecta/.github
+# scripts/pack-app.sh) reads this file with rsync rules anchored at the app root, and it
+# replaces the packer's default list, which does not know webpack.rules.js or changelog.d/.
+- /.*
+- /src
+- /docs
+- /screenshots
+- /changelog.d
+- /AGENTS.md
+- /CONTEXT.md
+- /package.json
+- /package-lock.json
+- /webpack.config.js
+- /webpack.rules.js
+- /appinfo/signature.json

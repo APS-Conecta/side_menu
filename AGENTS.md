@@ -24,7 +24,10 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
 ## This repo
 
 - Vendored fork of Simon Vieille's side_menu (Custom menu): upstream is gitnet.fr
-  `deblan/side_menu`, and the base is its AGPL 6.2.0 tarball plus APS's own `lib/` changes.
+  `deblan/side_menu`, and the base is its AGPL 6.2.0 tarball plus APS's own `lib/` changes. The
+  build setup is upstream's at tag v6.2.0 (commit 07847a863becbeec15b0780d2acea9a355f54231):
+  `package.json`, whose `engines` APS sets, `package-lock.json`, `webpack.config.js`,
+  `webpack.rules.js`, `.eslintrc.js` and `.prettierrc.json`.
 - Gate: the jobs a pull request runs in `.github/workflows/release.yml` and
   `.github/workflows/aps-agent-rules.yml`; a job that calls a reusable workflow (`uses:`) runs
   that workflow's steps at its pinned commit, with the inputs under `with:`.
@@ -32,14 +35,15 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
   releases (APS-Conecta/gestion-aio@9c784bf `aps/provisionador/apps.json:10`). Branding (the
   violet background) is configuration the installer writes —
   `occ config:app:set side_menu background-color` — never a patch here.
-- Never add a `package.json`: it would turn the shipped bundle into a lie, and the packer
-  refuses it beside `shipped-bundle`.
-- `src/` must stay upstream's 6.2.0 bytes while nothing builds it: an edit there never reaches
-  the shipped bundle.
-- Never add `appinfo/signature.json`: a release never carries an upstream code signature. The
-  packer's default excludes drop it from this repo's tarball (APS-Conecta/.github@064711d
-  `scripts/pack-app.sh:72`), and the packer refuses a tarball that still carries one
-  (`scripts/pack-app.sh:115-116`).
+- Never commit `js/`: `npm ci --ignore-scripts && npm run build` on Node.js 24 makes it from
+  `src/`, the release builds it the same way, and the packer refuses a committed bundle
+  (APS-Conecta/.github@064711d `scripts/pack-app.sh:94-95`).
+- Install with `npm ci`, never `npm install`: npm moves locked packages when it rewrites
+  upstream's lockfile.
+- A new development file at the root needs its line in `.nextcloudignore`, or it ships.
+- Never add `appinfo/signature.json`: a release never carries an upstream code signature.
+  `.nextcloudignore` drops it from this repo's tarball, and the packer refuses a tarball that
+  still carries one (APS-Conecta/.github@064711d `scripts/pack-app.sh:115-116`).
 - The tag must equal `v` + the `<version>` in `appinfo/info.xml`, dotted numbers, monotonically
   increasing (the release workflow marks a release latest only when its tag sorts highest by
   version, APS-Conecta/.github@064711d `.github/workflows/app-release.yml:180-182`).
