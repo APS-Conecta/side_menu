@@ -4,8 +4,8 @@ The suite's side menu, as a vendored fork of Simon Vieille's Custom menu. This g
 the words.
 
 **Vendored fork**:
-An app whose source of truth is a tarball we fetched and now own: upstream's 6.2.0, which
-this repo carries with APS's own `lib/` changes and the build setup of upstream's tag v6.2.0.
+An app whose source of truth is a tarball we fetched and now own: upstream's 6.2.1, which
+this repo carries with APS's own `lib/` changes and the build setup of upstream's tag v6.2.1.
 Upstream is reachable at gitnet.fr (its API measured 2026-12-08 18:02 UTC). Not a git fork —
 the repo's history starts at the tarball, not at upstream's commits — and not a store app: the
 bytes are ours to change, released from this repo.
