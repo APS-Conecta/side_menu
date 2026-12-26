@@ -13,11 +13,6 @@
       </template>
       {{ t('side_menu', 'Save') }}
     </NcButton>
-
-    <div
-      v-if="error"
-      id="error"
-    ></div>
   </div>
 </template>
 
@@ -27,7 +22,6 @@ import { ref } from 'vue'
 import { Spinner } from '../../aps/spinner.js'
 
 const loading = ref(false)
-const error = ref(null)
 const { config } = defineProps({
   config: {
     type: Object,
@@ -51,9 +45,9 @@ const save = async () => {
   const url = OC.generateUrl('/apps/side_menu/user/valueSet')
 
   let counter = 0
+  let failed = false
 
   loading.value = true
-  error.value = null
 
   const update = () => {
     ++counter
@@ -61,7 +55,9 @@ const save = async () => {
     if (counter === size) {
       loading.value = false
 
-      if (!error.value) {
+      if (failed) {
+        OCP.Toast.error(t('side_menu', 'Not all changes were saved: try again in a few minutes.'))
+      } else {
         location.reload()
       }
     }
@@ -87,18 +83,13 @@ const save = async () => {
       },
       body: formData.join('&'),
     })
-      .then(update)
-      .catch(() => {
-        error.value = `Error while saving ${key}`
-        update()
+      .then((response) => {
+        failed = failed || !response.ok
       })
+      .catch(() => {
+        failed = true
+      })
+      .then(update)
   }
 }
 </script>
-
-<style scoped>
-#error {
-  padding-top: 10px;
-  color: red;
-}
-</style>
