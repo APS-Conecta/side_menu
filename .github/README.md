@@ -19,7 +19,7 @@ Custom Menu, el menú lateral de Nextcloud de Simon Vieille, continuado como rep
 
 ```text
 side_menu/
-├── .github/      flujos de publicación (release.yml) y de comprobación de las reglas de agentes (aps-agent-rules.yml), y esta página
+├── .github/      flujos de publicación (release.yml), de comprobación de la copia de aps-common (ci.yml) y de las reglas de agentes (aps-agent-rules.yml), y esta página
 ├── appinfo/      manifiesto de la aplicación (info.xml)
 ├── changelog.d/  cambios que esperan la próxima versión, un archivo por ticket
 ├── docs/         README del original, tal como venía en su paquete 6.2.1, y guías para agentes (agents/), en inglés
@@ -27,13 +27,14 @@ side_menu/
 ├── l10n/         traducciones de la interfaz
 ├── lib/          servidor en PHP: controladores, servicios y ajustes
 ├── screenshots/  capturas del original
-├── src/          fuente de la interfaz, de la que se compila js/ (fuera de git); no se publica
+├── src/          fuente de la interfaz, de la que se compila js/ (fuera de git); no se publica. aps/ es la copia de aps-common
 ├── templates/    plantillas PHP de la hoja de estilos y de los formularios de ajustes
 ├── vendor/       biblioteca html5sortable, tal como venía en el paquete del original
 ├── AGENTS.md     reglas de trabajo para agentes, en inglés
 ├── CHANGELOG.md  registro de cambios de este repositorio y del original
 ├── CONTEXT.md    glosario del dominio, en inglés
 ├── LICENSE       texto de la licencia AGPL-3.0
+├── Makefile      copia de aps-common en src/aps/ (aps-sync) y su comprobación (aps-drift)
 ├── NOVEDADES.md  novedades de cada versión, en español
 ├── package.json  dependencias y órdenes de compilación del original 6.2.1, fijadas en package-lock.json
 └── webpack.*.js  configuración del compilador, la del original 6.2.1

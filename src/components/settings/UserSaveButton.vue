@@ -2,12 +2,16 @@
   <div class="cm-settings-btn cm-settings-btn--save">
     <NcButton
       variant="success"
+      :disabled="loading"
       @click="save"
     >
-      <template v-if="!loading">
-        {{ t('side_menu', 'Save') }}
+      <template
+        v-if="loading"
+        #icon
+      >
+        <Spinner in-button />
       </template>
-      <NcLoadingIcon v-else />
+      {{ t('side_menu', 'Save') }}
     </NcButton>
 
     <div
@@ -18,8 +22,9 @@
 </template>
 
 <script setup>
-import { NcButton, NcLoadingIcon } from '@nextcloud/vue'
+import { NcButton } from '@nextcloud/vue'
 import { ref } from 'vue'
+import { Spinner } from '../../aps/spinner.js'
 
 const loading = ref(false)
 const error = ref(null)
