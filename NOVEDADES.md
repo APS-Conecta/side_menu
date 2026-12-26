@@ -2,6 +2,16 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # Novedades de Menú personalizado
 
+## 6.2.3 - 2026-12-26
+
+- El botón del menú aparece aunque la lista de aplicaciones no llegue. La página vuelve a pedirla sola y cada vez que abres el menú.
+- Al abrir el menú con el botón o con Ctrl+O, el teclado queda en la primera aplicación. Al cerrarlo, vuelve a donde estaba.
+- El menú muestra también las aplicaciones externas que agrega AppAPI.
+- En tu página de ajustes ves si tu menú está encendido o apagado, aunque nunca hayas guardado nada ahí.
+- Si tus ajustes del menú no se guardan completos, la página lo dice, explica qué hacer y conserva lo que elegiste.
+- Mientras se guardan los ajustes, el botón conserva su nombre y muestra un indicador pequeño.
+- Más textos de las dos páginas de ajustes están en español.
+
 ## 6.2.2 - 2026-12-19
 
 Sin cambios visibles.
