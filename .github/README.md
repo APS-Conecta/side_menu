@@ -19,7 +19,7 @@ Custom Menu, el menú lateral de Nextcloud de Simon Vieille, continuado como rep
 
 ```text
 side_menu/
-├── .github/      flujos de publicación (release.yml), de comprobación de la copia de aps-common (ci.yml) y de las reglas de agentes (aps-agent-rules.yml), y esta página
+├── .github/      flujos de publicación (release.yml), de comprobación de la copia de aps-common (ci.yml), de las reglas de agentes (aps-agent-rules.yml) y de las esperas (aps-loading-check.yml), y esta página
 ├── appinfo/      manifiesto de la aplicación (info.xml)
 ├── changelog.d/  cambios que esperan la próxima versión, un archivo por ticket
 ├── docs/         README del original, tal como venía en su paquete 6.2.1, y guías para agentes (agents/), en inglés

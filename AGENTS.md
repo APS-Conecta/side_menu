@@ -30,7 +30,7 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
   that `npm audit` flags, `webpack.config.js`, `webpack.rules.js`, `.eslintrc.js` and
   `.prettierrc.json`.
 - Gate: the jobs a pull request runs in `.github/workflows/ci.yml`,
-  `.github/workflows/release.yml` and `.github/workflows/aps-agent-rules.yml`; a job that calls a reusable workflow (`uses:`) runs
+  `.github/workflows/release.yml`, `.github/workflows/aps-agent-rules.yml` and `.github/workflows/aps-loading-check.yml`; a job that calls a reusable workflow (`uses:`) runs
   that workflow's steps at its pinned commit, with the inputs under `with:`.
 - Change the app by committing to this tree: the suite installs Custom menu from this repo's
   releases (APS-Conecta/gestion-aio@9c784bf `aps/provisionador/apps.json:10`). Branding (the
