@@ -79,13 +79,12 @@ const toggleMenu = async (value) => {
     await loadApps()
   }
 
-  const focused = document.activeElement
   isOpen.value = value && hasApps.value
 
   if (isOpen.value) {
-    previousFocus = focused
+    previousFocus = document.activeElement
     window.setTimeout(() => document.querySelector('#side-menu.open .cm-app a')?.focus())
-  } else if (focused.closest('#side-menu')) {
+  } else if (document.activeElement.closest('#side-menu')) {
     previousFocus?.focus()
   }
 }
@@ -161,10 +160,8 @@ onMounted(async () => {
   })
 
   for (const delay of [0, 2000, 5000, 15000]) {
-    if (!hasApps.value) {
-      await new Promise((resolve) => setTimeout(resolve, delay))
-      await loadApps()
-    }
+    await new Promise((resolve) => setTimeout(resolve, delay))
+    await (hasApps.value || loadApps())
   }
 })
 </script>
