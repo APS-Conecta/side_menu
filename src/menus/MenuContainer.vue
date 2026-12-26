@@ -64,6 +64,7 @@ const isOpen = ref(false)
 const hasApps = ref(false)
 const hasOpener = ref(false)
 const openerHover = ref(false)
+let previousFocus = null
 
 const loadApps = async () => {
   const apps = await navStore.getApps().catch(() => null)
@@ -78,9 +79,18 @@ const toggleMenu = async (value) => {
     await loadApps()
   }
 
+  const focused = document.activeElement
   isOpen.value = value && hasApps.value
+
+  if (isOpen.value) {
+    previousFocus = focused
+    window.setTimeout(() => document.querySelector('#side-menu.open .cm-app a')?.focus())
+  } else if (focused.closest('#side-menu')) {
+    previousFocus?.focus()
+  }
 }
 
+// The pointer passing over the menu opens it without taking the focus.
 const openMenu = () => {
   isOpen.value = hasApps.value
 }
