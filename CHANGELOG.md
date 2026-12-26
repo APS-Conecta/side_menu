@@ -4,6 +4,36 @@ Upstream's own changelog follows below the line, verbatim. This fork's entries s
 
 ## [Unreleased] (APS Conecta)
 
+## 6.2.3 — upstream 6.2.1 (APS Conecta)
+
+### Changed
+
+- `js/` is built from `src/` with upstream's own build setup, on every pull request and
+  for every release, and is not kept in git (#25).
+- While the administration's settings or a person's own are saved, the save button keeps its label, is
+  disabled and shows the suite's small spinner as its icon (#26).
+- CI runs the org's shared loading check: a loading text or a spinner of the app's own fails the pull request (#27).
+- The base is upstream 6.2.1. Every APS change to `lib/` stays (#32).
+- axios 1.23.0, dompurify 3.5.2, vue 3.5.48, mdast-util-to-hast 13.2.2 and semver 7.8.6 replace
+  the versions in the built files that `npm audit` flags. `js/` goes from 10,049,533 to
+  10,148,053 bytes (#32).
+
+### Fixed
+
+- The menu button is there when the list of apps does not arrive. The page asks for the list
+  three more times at most, with waits of 2, 5 and 15 seconds, and once more each time somebody
+  opens the menu with the button or with Ctrl+O (#24).
+- A page with nobody signed in does not ask for the list of apps (#24).
+- A person with no saved settings sees on their settings page whether their menu is on or off, and
+  saving the page keeps a menu off that the administrator turned off by default (#30).
+- Opening the menu with the button or with Ctrl+O moves the focus to its first app, and closing it
+  gives the focus back (#31).
+- The menu lists the entries that AppAPI's external apps add, from upstream 6.2.1 (#32).
+- When a person's menu settings are not all saved, because a request fails or the server answers with an error,
+  the page says so and what to do, and keeps what the person chose instead of reloading (#39).
+- The error under the administration's save button and the texts that were still in English on both settings
+  pages are in Spanish (#39).
+
 ## 6.2.2 — upstream 6.2.0 (APS Conecta)
 
 ### Changed

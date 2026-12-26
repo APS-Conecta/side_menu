@@ -78,15 +78,15 @@ sudo -u www-data php "$nc/occ" app:enable side_menu
 
 Una versión es una etiqueta `v` más la versión de `appinfo/info.xml`; `.github/workflows/release.yml` la empaqueta, la firma y la publica con el flujo compartido de la organización.
 
-1. Fijar la versión nueva (aquí, 6.2.2) en `appinfo/info.xml`: `sed -i 's|<version>[^<]*</version>|<version>6.2.2</version>|' appinfo/info.xml`.
-2. Pasar los cambios de `changelog.d/` a la sección de la versión en `CHANGELOG.md`, borrar esos archivos, escribir en `NOVEDADES.md` la sección `## 6.2.2 - AAAA-MM-DD` con lo que nota una persona (sin ella, `release.yml` falla) y fusionar el pull request en `main`.
+1. Fijar la versión nueva (aquí, 6.2.3) en `appinfo/info.xml`: `sed -i 's|<version>[^<]*</version>|<version>6.2.3</version>|' appinfo/info.xml`.
+2. Pasar los cambios de `changelog.d/` a la sección de la versión en `CHANGELOG.md`, borrar esos archivos, escribir en `NOVEDADES.md` la sección `## 6.2.3 - AAAA-MM-DD` con lo que nota una persona (sin ella, `release.yml` falla) y fusionar el pull request en `main`.
 3. Crear y publicar la etiqueta desde `main`; solo un administrador de la organización puede crear una etiqueta `v*` (conjunto de reglas `v-tags-owner-only`):
 
    ```bash
    git switch main
    git pull
-   git tag v6.2.2
-   git push origin v6.2.2
+   git tag v6.2.3
+   git push origin v6.2.3
    ```
 
 4. Aprobar la ejecución como revisor obligatorio del entorno `release`: el flujo comprueba que la etiqueta coincida con `appinfo/info.xml`, firma `SHA256SUMS` con la clave de aplicaciones, la comprueba contra `apps.pub` de la suite y publica `side_menu.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
