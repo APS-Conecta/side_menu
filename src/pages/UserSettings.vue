@@ -57,7 +57,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
           <SettingLabel
             label="Applications kept in the top menu but also shown in side menu"
             help="These applications must be selected in the previous option."
-            help2="If there is no selection then the global configuration is applied"
+            help2="If there is no selection then the global configuration is applied."
             :middle="true"
           />
           <SettingValue>

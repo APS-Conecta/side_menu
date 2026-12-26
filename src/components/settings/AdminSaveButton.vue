@@ -86,7 +86,7 @@ const save = async () => {
             update()
           },
           error() {
-            error.value = `Error while saving ${key}`
+            error.value = t('side_menu', 'Not all changes were saved: try again in a few minutes.')
             update()
           },
         })
