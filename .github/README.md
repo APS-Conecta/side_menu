@@ -34,6 +34,7 @@ side_menu/
 ├── CHANGELOG.md  registro de cambios de este repositorio y del original
 ├── CONTEXT.md    glosario del dominio, en inglés
 ├── LICENSE       texto de la licencia AGPL-3.0
+├── NOVEDADES.md  novedades de cada versión, en español
 ├── package.json  dependencias y órdenes de compilación del original 6.2.0, fijadas en package-lock.json
 └── webpack.*.js  configuración del compilador, la del original 6.2.0
 ```
@@ -77,7 +78,7 @@ sudo -u www-data php "$nc/occ" app:enable side_menu
 Una versión es una etiqueta `v` más la versión de `appinfo/info.xml`; `.github/workflows/release.yml` la empaqueta, la firma y la publica con el flujo compartido de la organización.
 
 1. Fijar la versión nueva (aquí, 6.2.2) en `appinfo/info.xml`: `sed -i 's|<version>[^<]*</version>|<version>6.2.2</version>|' appinfo/info.xml`.
-2. Pasar los cambios de `changelog.d/` a la sección de la versión en `CHANGELOG.md`, borrar esos archivos y fusionar el pull request en `main`.
+2. Pasar los cambios de `changelog.d/` a la sección de la versión en `CHANGELOG.md`, borrar esos archivos, escribir en `NOVEDADES.md` la sección `## 6.2.2 - AAAA-MM-DD` con lo que nota una persona (sin ella, `release.yml` falla) y fusionar el pull request en `main`.
 3. Crear y publicar la etiqueta desde `main`; solo un administrador de la organización puede crear una etiqueta `v*` (conjunto de reglas `v-tags-owner-only`):
 
    ```bash
