@@ -114,8 +114,6 @@ class PersonalSettingController extends Controller
             return new JSONResponse([]);
         }
 
-        $keys = $this->config->getUserKeys($user->getUid(), Application::APP_ID);
-
         $booleans = [
             'enabled',
         ];
@@ -132,7 +130,7 @@ class PersonalSettingController extends Controller
         ];
 
         $defaults = [
-            'enabled' => '1',
+            'enabled' => $this->configProxy->getAppValue('default-enabled', '1'),
             'target-blank-mode' => '1',
             'apps-order' => '[]',
             'target-blank-apps' => '[]',
@@ -142,11 +140,7 @@ class PersonalSettingController extends Controller
 
         $config = [];
 
-        foreach ($keys as $key) {
-            if (!isset($defaults[$key])) {
-                continue;
-            }
-
+        foreach (array_keys($defaults) as $key) {
             if (in_array($key, $booleans, true)) {
                 $config[$key] = $this->configProxy->getUserValueBool($user, $key, $defaults[$key]);
             } elseif (in_array($key, $arrays, true)) {
@@ -155,12 +149,6 @@ class PersonalSettingController extends Controller
                 $config[$key] = $this->configProxy->getUserValueInt($user, $key, $defaults[$key]);
             } else {
                 $config[$key] = $this->configProxy->getUserValue($user, $key, $defaults[$key]);
-            }
-        }
-
-        foreach ($defaults as $key => $default) {
-            if (!array_key_exists($key, $config)) {
-                $config[$key] = $default;
             }
         }
 

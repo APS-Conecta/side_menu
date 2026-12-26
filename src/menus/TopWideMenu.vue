@@ -79,11 +79,10 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script setup>
-import { ref, useTemplateRef, onMounted, watch } from 'vue'
+import { ref, useTemplateRef, onMounted } from 'vue'
 import { useNavStore } from '../store/nav.js'
 import { useConfigStore } from '../store/config.js'
 import { getActiveAppId } from '../lib/app.js'
-import { focusActiveApp } from '../lib/menu.js'
 import { containsAppsMatchingSearch, isAppMatchingSearch } from '../lib/search.js'
 
 import OpenerButton from '../components/OpenerButton'
@@ -111,15 +110,6 @@ const showSearchForm = ref(true)
 const openerHover = ref(false)
 const menu = useTemplateRef('menu')
 const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
-
-watch(
-  () => open,
-  (val) => {
-    if (val) {
-      focusActiveApp(menu.value)
-    }
-  },
-)
 
 onMounted(async () => {
   const config = await configStore.getConfig()

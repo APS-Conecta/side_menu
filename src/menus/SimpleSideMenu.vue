@@ -72,7 +72,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 import { ref, useTemplateRef, onMounted, watch } from 'vue'
 import { useConfigStore } from '../store/config.js'
 import { useNavStore } from '../store/nav.js'
-import { focusActiveApp } from '../lib/menu.js'
 import { isAppMatchingSearch } from '../lib/search.js'
 import { getActiveAppId } from '../lib/app.js'
 
@@ -112,15 +111,6 @@ const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
 watch(apps, (val) => {
   document.querySelector('html').classList.toggle('cm-always-displayed', alwaysDisplayed.value && val.length)
 })
-
-watch(
-  () => open,
-  (val) => {
-    if (val) {
-      focusActiveApp(menu.value)
-    }
-  },
-)
 
 function getFiltredAndSortedApps(items, order, topMenuApps, topSideMenuApps) {
   const data = []

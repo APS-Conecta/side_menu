@@ -23,11 +23,12 @@ export const useNavStore = defineStore('nav', () => {
   let categories = null
   let apps = null
   let coreApps = null
+  let request = null
 
   async function getApps() {
-    if (apps === null) {
-      apps = []
+    if (!apps?.length) {
       const cats = await getCategories()
+      apps = []
 
       cats.forEach((category) => {
         Object.values(category.apps).forEach((app) => {
@@ -48,8 +49,9 @@ export const useNavStore = defineStore('nav', () => {
   }
 
   async function getCategories() {
-    if (categories === null) {
-      categories = await axios.get(generateUrl('/apps/side_menu/nav/items')).then((response) => response.data.items)
+    if (!categories?.length) {
+      request = request || axios.get(generateUrl('/apps/side_menu/nav/items')).finally(() => (request = null))
+      categories = (await request).data.items
     }
 
     return categories
