@@ -24,8 +24,8 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
 ## This repo
 
 - Vendored fork of Simon Vieille's side_menu (Custom menu): upstream is gitnet.fr
-  `deblan/side_menu`, and the base is its AGPL 6.2.0 tarball plus APS's own `lib/` changes. The
-  build setup is upstream's at tag v6.2.0 (commit 07847a863becbeec15b0780d2acea9a355f54231):
+  `deblan/side_menu`, and the base is its AGPL 6.2.1 tarball plus APS's own `lib/` changes. The
+  build setup is upstream's at tag v6.2.1 (commit 07493d02a820e124edca4492b6d930627ea55567):
   `package.json`, whose `engines` APS sets, `package-lock.json`, `webpack.config.js`,
   `webpack.rules.js`, `.eslintrc.js` and `.prettierrc.json`.
 - Gate: the jobs a pull request runs in `.github/workflows/release.yml` and

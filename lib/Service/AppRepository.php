@@ -61,31 +61,29 @@ class AppRepository
         }
 
         foreach ($navigation as $app) {
-            if ('external_index' === substr($app['id'], 0, 14)) {
+            $isOk = false;
+            $category = [];
+
+            if (str_starts_with($app['id'], 'external_index')) {
+                $isOk = true;
+                $category = ['external_links'];
+            }
+
+            if (
+                str_starts_with($app['id'], 'tables_application')
+                || 'app_api' === ($app['app'] ?? '')
+                || 'files' === $app['id']
+            ) {
+                $isOk = true;
+            }
+
+            if ($isOk) {
                 $visibleApps[$app['id']] = [
                     'id' => $app['id'],
                     'name' => $this->getAppName($app),
                     'href' => $app['href'],
                     'icon' => $app['icon'],
-                    'category' => [
-                        'external_links',
-                    ],
-                ];
-            } elseif ('tables_application' === substr($app['id'], 0, 18)) {
-                $visibleApps[$app['id']] = [
-                    'id' => $app['id'],
-                    'name' => $this->getAppName($app),
-                    'href' => $app['href'],
-                    'icon' => $app['icon'],
-                    'category' => [],
-                ];
-            } elseif ('files' === $app['id']) {
-                $visibleApps[$app['id']] = [
-                    'id' => $app['id'],
-                    'name' => $this->getAppName($app),
-                    'href' => $app['href'],
-                    'icon' => $app['icon'],
-                    'category' => [],
+                    'category' => $category,
                 ];
             }
         }

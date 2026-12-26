@@ -1,6 +1,6 @@
 # side_menu
 
-Custom Menu, el menú lateral de Nextcloud de Simon Vieille, continuado como repositorio propio sobre su versión 6.2.0.
+Custom Menu, el menú lateral de Nextcloud de Simon Vieille, continuado como repositorio propio sobre su versión 6.2.1.
 
 [![Estado de CI](https://github.com/APS-Conecta/side_menu/actions/workflows/release.yml/badge.svg)](https://github.com/APS-Conecta/side_menu/actions/workflows/release.yml)
 [![Última versión](https://img.shields.io/github/v/release/APS-Conecta/side_menu)](https://github.com/APS-Conecta/side_menu/releases/latest)
@@ -12,7 +12,7 @@ Custom Menu, el menú lateral de Nextcloud de Simon Vieille, continuado como rep
 
 - Cambia la presentación del menú principal de Nextcloud: un panel a la izquierda, con o sin categorías, o un menú grande en la parte superior.
 - En las Configuraciones de administración se eligen la presentación del menú, sus colores (`background-color` y `background-color-to`) y las aplicaciones del menú superior; cada persona puede desactivar el menú, ordenar sus aplicaciones y elegir las del menú superior, salvo cuando la administración fuerza su configuración (`force`).
-- Respecto del original 6.2.0, los 17 archivos PHP de `lib/` declaran tipos estrictos (`declare(strict_types=1)`) y las 19 llamadas a `in_array` comparan en modo estricto.
+- Respecto del original 6.2.1, los 17 archivos PHP de `lib/` declaran tipos estrictos (`declare(strict_types=1)`) y las 19 llamadas a `in_array` comparan en modo estricto.
 - Respecto del original, se publica como versión firmada de este repositorio, verificable con la clave pública de aplicaciones de la suite (`apps.pub`) y sin `appinfo/signature.json`; el `js/` publicado se compila desde `src/` en cada versión.
 
 ## Estructura
@@ -22,7 +22,7 @@ side_menu/
 ├── .github/      flujos de publicación (release.yml) y de comprobación de las reglas de agentes (aps-agent-rules.yml), y esta página
 ├── appinfo/      manifiesto de la aplicación (info.xml)
 ├── changelog.d/  cambios que esperan la próxima versión, un archivo por ticket
-├── docs/         README del original, tal como venía en su paquete 6.2.0, y guías para agentes (agents/), en inglés
+├── docs/         README del original, tal como venía en su paquete 6.2.1, y guías para agentes (agents/), en inglés
 ├── img/          íconos de la aplicación
 ├── l10n/         traducciones de la interfaz
 ├── lib/          servidor en PHP: controladores, servicios y ajustes
@@ -35,8 +35,8 @@ side_menu/
 ├── CONTEXT.md    glosario del dominio, en inglés
 ├── LICENSE       texto de la licencia AGPL-3.0
 ├── NOVEDADES.md  novedades de cada versión, en español
-├── package.json  dependencias y órdenes de compilación del original 6.2.0, fijadas en package-lock.json
-└── webpack.*.js  configuración del compilador, la del original 6.2.0
+├── package.json  dependencias y órdenes de compilación del original 6.2.1, fijadas en package-lock.json
+└── webpack.*.js  configuración del compilador, la del original 6.2.1
 ```
 
 ## Requisitos
@@ -97,7 +97,7 @@ Una versión es una etiqueta `v` más la versión de `appinfo/info.xml`; `.githu
 
 ## Proyecto original
 
-Custom Menu es la aplicación de [Simon Vieille](https://www.deblan.fr/), en [gitnet.fr/deblan/side_menu](https://gitnet.fr/deblan/side_menu), con su [README](https://gitnet.fr/deblan/side_menu/src/branch/master/README.md). Este repositorio lleva el paquete AGPL de la versión 6.2.0 del original, cuyo README conserva sin cambios en [docs/upstream-README.md](https://github.com/APS-Conecta/side_menu/blob/main/docs/upstream-README.md). Las reglas de este fork están en [AGENTS.md](https://github.com/APS-Conecta/side_menu/blob/main/AGENTS.md), en inglés, y sus cambios propios sobre el paquete original, en [CHANGELOG.md](https://github.com/APS-Conecta/side_menu/blob/main/CHANGELOG.md). La documentación y las traducciones del original siguen en [deblan.gitnet.page](https://deblan.gitnet.page/side_menu_doc/) y en [translate.codeberg.org](https://translate.codeberg.org/projects/custom-menu/application/).
+Custom Menu es la aplicación de [Simon Vieille](https://www.deblan.fr/), en [gitnet.fr/deblan/side_menu](https://gitnet.fr/deblan/side_menu), con su [README](https://gitnet.fr/deblan/side_menu/src/branch/master/README.md). Este repositorio lleva el paquete AGPL de la versión 6.2.1 del original, cuyo README conserva sin cambios en [docs/upstream-README.md](https://github.com/APS-Conecta/side_menu/blob/main/docs/upstream-README.md). Las reglas de este fork están en [AGENTS.md](https://github.com/APS-Conecta/side_menu/blob/main/AGENTS.md), en inglés, y sus cambios propios sobre el paquete original, en [CHANGELOG.md](https://github.com/APS-Conecta/side_menu/blob/main/CHANGELOG.md). La documentación y las traducciones del original siguen en [deblan.gitnet.page](https://deblan.gitnet.page/side_menu_doc/) y en [translate.codeberg.org](https://translate.codeberg.org/projects/custom-menu/application/).
 
 ## Licencia
 

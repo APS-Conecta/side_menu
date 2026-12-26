@@ -79,6 +79,12 @@ suite.
 
 ## [Unreleased]
 
+## 6.2.1
+
+### Fixed
+
+- fix: show AppAPI (ExApp) menu entries
+
 ## 6.2.0
 
 ### Added
