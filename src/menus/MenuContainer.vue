@@ -44,7 +44,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useConfigStore } from '../store/config.js'
 import { useNavStore } from '../store/nav.js'
 import { createElement } from '../lib/dom.js'
@@ -62,14 +62,27 @@ const display = ref(null)
 const hasPageLoader = ref(false)
 const isOpen = ref(false)
 const hasApps = ref(false)
+const hasOpener = ref(false)
 const openerHover = ref(false)
 
-const toggleMenu = (value) => {
-  isOpen.value = value
+const loadApps = async () => {
+  const apps = await navStore.getApps().catch(() => null)
+
+  hasApps.value = apps?.length > 0
+  // With no answer the button is there too: opening the menu asks for the list again.
+  hasOpener.value = hasOpener.value || hasApps.value || apps === null
+}
+
+const toggleMenu = async (value) => {
+  if (value && !hasApps.value) {
+    await loadApps()
+  }
+
+  isOpen.value = value && hasApps.value
 }
 
 const openMenu = () => {
-  toggleMenu(true)
+  isOpen.value = hasApps.value
 }
 
 const closeMenu = () => {
@@ -103,12 +116,17 @@ const createOpener = () => {
   opener.addEventListener('click', () => toggleMenu(true), true)
 
   if (openerHover.value) {
-    opener.addEventListener('mouseenter', () => toggleMenu(true), true)
+    opener.addEventListener('mouseenter', openMenu, true)
   }
 }
 
+watch(hasOpener, createOpener)
+
 onMounted(async () => {
-  hasApps.value = (await navStore.getApps()).length > 0
+  // The server has no apps for somebody who is not signed in.
+  if (!window.OC.currentUser) {
+    return
+  }
 
   config.value = await configStore.getConfig()
 
@@ -123,10 +141,6 @@ onMounted(async () => {
   hasPageLoader.value = config.value['loader-enabled']
   openerHover.value = config.value['opener-hover']
 
-  if (hasApps.value) {
-    createOpener()
-  }
-
   window.document.addEventListener('keydown', (e) => {
     const key = e.key || e.keyCode
 
@@ -135,5 +149,12 @@ onMounted(async () => {
       toggleMenu(!isOpen.value)
     }
   })
+
+  for (const delay of [0, 2000, 5000, 15000]) {
+    if (!hasApps.value) {
+      await new Promise((resolve) => setTimeout(resolve, delay))
+      await loadApps()
+    }
+  }
 })
 </script>
