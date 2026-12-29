@@ -13,7 +13,7 @@ test('the menu button opens and closes the menu, and the focus returns to it', a
 
 test('Ctrl+O opens and closes the menu, and the focus returns to where it was', async ({ page }) => {
   await signIn(page)
-  const before = page.getByRole('button', { name: 'Notificaciones' })
+  const before = page.getByRole('link', { name: 'Saltar al contenido principal' })
   await before.focus()
   const menu = await openMenu(page, () => page.keyboard.press('Control+o'))
   await page.keyboard.press('Control+o')

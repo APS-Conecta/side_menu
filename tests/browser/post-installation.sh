@@ -6,7 +6,9 @@
 set -e
 
 # With no memory cache, the web server sees a setting that a test writes with occ at once.
+# The installer has copied the image's cache setting into config.php.
 rm config/apcu.config.php
+php occ config:system:delete memcache.local
 # Nextcloud's own log goes to the container's.
 php occ config:system:set log_type --value errorlog
 php occ config:system:set force_language --value es
