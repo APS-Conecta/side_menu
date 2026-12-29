@@ -9,6 +9,7 @@
 - /docs
 - /screenshots
 - /changelog.d
+- /tests
 - /AGENTS.md
 - /Makefile
 - /NOVEDADES.md

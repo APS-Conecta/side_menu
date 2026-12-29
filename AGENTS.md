@@ -30,8 +30,13 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
   that `npm audit` flags, `webpack.config.js`, `webpack.rules.js`, `.eslintrc.js` and
   `.prettierrc.json`.
 - Gate: the jobs a pull request runs in `.github/workflows/ci.yml`,
-  `.github/workflows/release.yml`, `.github/workflows/aps-agent-rules.yml` and `.github/workflows/aps-loading-check.yml`; a job that calls a reusable workflow (`uses:`) runs
+  `.github/workflows/release.yml`, `.github/workflows/browser.yml`, `.github/workflows/aps-agent-rules.yml` and `.github/workflows/aps-loading-check.yml`; a job that calls a reusable workflow (`uses:`) runs
   that workflow's steps at its pinned commit, with the inputs under `with:`.
+- Browser test: `npm test --prefix tests/browser` starts a throwaway Nextcloud 34 with this tree's
+  app, runs the Playwright tests of `tests/browser` and removes the instance. It needs Docker, a
+  built `js/` and the two setup steps that `.github/workflows/browser.yml` runs in that folder.
+  `SIDE_MENU_BROWSER_PORT` changes the instance's port, 8098. What the tests share is in
+  `tests/browser/support.mjs`.
 - Change the app by committing to this tree: the suite installs Custom menu from this repo's
   releases (APS-Conecta/gestion-aio@9c784bf `aps/provisionador/apps.json:10`). Branding (the
   violet background) is configuration the installer writes —

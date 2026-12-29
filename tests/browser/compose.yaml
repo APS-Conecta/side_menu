@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 APS Conecta
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# The browser test's throwaway Nextcloud 34, with this repo mounted as the app. It needs js/
+# built first. The first start installs it; `docker compose down -v` in this folder removes it.
+name: side-menu-browser
+
+services:
+  nextcloud:
+    image: nextcloud:34-apache
+    mem_limit: 1536m
+    ports:
+      - "127.0.0.1:${SIDE_MENU_BROWSER_PORT:-8098}:80"
+    volumes:
+      - ../..:/var/www/html/custom_apps/side_menu:ro
+      - ./post-installation.sh:/docker-entrypoint-hooks.d/post-installation/side_menu.sh:ro
+    environment:
+      SQLITE_DATABASE: nextcloud
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: admin
+      # The sample person's password, as `occ user:add` reads it.
+      OC_PASS: sample-person
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/status.php"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
