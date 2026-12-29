@@ -35,7 +35,7 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
 - Browser test: `npm test --prefix tests/browser` starts a throwaway Nextcloud 34 with this tree's
   app, runs the Playwright tests of `tests/browser` and removes the instance. It needs Docker, a
   built `js/` and the two setup steps that `.github/workflows/browser.yml` runs in that folder.
-  `SIDE_MENU_BROWSER_PORT` changes the instance's port, 8098. What the tests share is in
+  `SIDE_MENU_BROWSER_PORT` changes the instance's port, 8100. What the tests share is in
   `tests/browser/support.mjs`.
 - Change the app by committing to this tree: the suite installs Custom menu from this repo's
   releases (APS-Conecta/gestion-aio@9c784bf `aps/provisionador/apps.json:10`). Branding (the

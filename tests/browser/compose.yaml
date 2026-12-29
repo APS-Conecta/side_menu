@@ -10,7 +10,7 @@ services:
     image: nextcloud:34-apache
     mem_limit: 1536m
     ports:
-      - "127.0.0.1:${SIDE_MENU_BROWSER_PORT:-8098}:80"
+      - "127.0.0.1:${SIDE_MENU_BROWSER_PORT:-8100}:80"
     volumes:
       - ../..:/var/www/html/custom_apps/side_menu:ro
       - ./post-installation.sh:/docker-entrypoint-hooks.d/post-installation/side_menu.sh:ro
