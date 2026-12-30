@@ -1,9 +1,7 @@
 // SPDX-FileCopyrightText: 2026 APS Conecta
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { allLayouts, expect, openMenu, signIn, test } from './support.mjs'
-
-const skipLink = (page) => page.getByRole('link', { name: 'Saltar al contenido principal' })
+import { allLayouts, expect, openMenu, signIn, skipLink, test } from './support.mjs'
 
 /**
  * Signs in and opens the menu in $setting's layout with Ctrl+O, with the focus on the page's

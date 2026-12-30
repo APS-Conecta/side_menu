@@ -1,35 +1,12 @@
 // SPDX-FileCopyrightText: 2026 APS Conecta
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { execFileSync } from 'node:child_process'
-import { accessibilityFailures, addApps, expect, menuButton, occ, openMenu, signIn, test } from './support.mjs'
-
-/** Runs $script in the instance, as its administrator would on the server. */
-const onServer = (script, input = '') => execFileSync('docker', ['compose', 'exec', '-T', 'nextcloud', 'sh', '-c', script], { cwd: import.meta.dirname, input })
-
-/** Runs $body while the instance's theme has the plain side menu's image, $width × 38. */
-async function withThemeImage(body, width = 172) {
-  const drawing = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="38"><rect width="${width}" height="38" rx="8" fill="#fff"/></svg>`
-
-  onServer('mkdir -p themes/sample/apps/side_menu/img && cat > themes/sample/apps/side_menu/img/logo-horizontal.svg', drawing)
-  try {
-    occ('config:system:set', 'theme', '--value', 'sample')
-    await body()
-  } finally {
-    occ('config:system:delete', 'theme')
-    onServer('rm -r themes/sample')
-  }
-}
+import { accessibilityFailures, addApps, centreOf, expect, horizontalLogo, menuButton, openMenu, signIn, test, withTheme } from './support.mjs'
 
 /** With the five apps of a plain Nextcloud, 15. */
 const tenMore = Array.from({ length: 10 }, (_, i) => `Sample ${i + 1}`)
 
 const logoOf = (menu) => menu.getByRole('img', { name: 'Logo', exact: true })
-
-const centreOf = async (locator) => {
-  const { x, y, width, height } = await locator.boundingBox()
-  return { x: x + width / 2, y: y + height / 2 }
-}
 
 /**
  * Checks that the open $menu shows, of its header, the parts in $shown and no other; that those
@@ -64,7 +41,7 @@ async function expectHeader(menu, shown) {
 }
 
 test("the theme's image is the logo, beside the menu button, and opens the logo's link", async ({ page }) => {
-  await withThemeImage(async () => {
+  await withTheme(horizontalLogo(), async () => {
     await signIn(page)
     await page.goto('/apps/photos/')
     const menu = await openMenu(page)
@@ -81,14 +58,14 @@ test("the theme's image is the logo, beside the menu button, and opens the logo'
 
 test('a wide image takes the room that the settings button leaves, and keeps its shape', async ({ page, setSetting }) => {
   setSetting('show-settings', '1')
-  await withThemeImage(async () => {
+  await withTheme(horizontalLogo(600), async () => {
     await signIn(page)
     const menu = await openMenu(page)
     await expectHeader(menu, ['button', 'logo', 'settings', 'search', 'list'])
     const { width, height } = await logoOf(menu).boundingBox()
     expect(width).toBeGreaterThan(163)
     expect(width / height).toBeCloseTo(600 / 38, 0)
-  }, 600)
+  })
 })
 
 test("with no such image, the logo is theming's, in the same row", async ({ page }) => {
@@ -109,7 +86,7 @@ test('the logo has no link when the administrator takes it away', async ({ page,
 
 test("the person's picture wins over the theme's image", async ({ page, setSetting }) => {
   setSetting('use-avatar', '1')
-  await withThemeImage(async () => {
+  await withTheme(horizontalLogo(), async () => {
     await signIn(page)
     const menu = await openMenu(page)
     await expect(logoOf(menu)).toHaveAttribute('src', /\/avatar\/sample-person\//)
@@ -153,6 +130,37 @@ test('the always visible menu has a strip with its button and no logo, and a who
   await button.click()
   await expectHeader(menu, ['button', 'settings', 'search', 'list'])
   expect(await centreOf(button)).toEqual(closed)
+})
+
+test('beside a scrollbar the strip shows whole icons, and they keep their height when the menu opens', async ({ playwright, baseURL, setSetting }) => {
+  setSetting('always-displayed', '1')
+  // Headless Chromium hides the scrollbars, so this test has a browser of its own.
+  const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] })
+  try {
+    const page = await browser.newPage({ baseURL, locale: 'es-CL', viewport: { width: 1280, height: 400 } })
+    await addApps(page, tenMore)
+    await signIn(page)
+    const menu = page.locator('#side-menu')
+    const apps = menu.getByRole('listitem')
+    await expect(apps).toHaveCount(15)
+    const list = await menu.getByRole('list').evaluate((element) => ({ right: element.getBoundingClientRect().left + element.clientWidth, scrollbar: element.offsetWidth - element.clientWidth }))
+    expect(list.scrollbar).toBeGreaterThan(0)
+    for (const app of await apps.all()) {
+      const icon = await app.locator('img').boundingBox()
+      const link = await app.getByRole('link').boundingBox()
+      expect(icon.width).toBe(20)
+      expect(icon.x).toBeGreaterThanOrEqual(link.x)
+      expect(icon.x + icon.width).toBeLessThanOrEqual(Math.min(link.x + link.width, list.right))
+    }
+
+    const heights = async () => Promise.all((await apps.all()).map(async (app) => (await app.locator('img').boundingBox()).y))
+    const closed = await heights()
+    await menu.getByRole('button', { name: 'Alternar el menú' }).click()
+    await expect(menu.getByRole('textbox')).toBeVisible()
+    expect(await heights()).toEqual(closed)
+  } finally {
+    await browser.close()
+  }
 })
 
 test('at 1280 × 720 the first of 15 apps starts 94 px from the top and the last is in view', async ({ page }) => {

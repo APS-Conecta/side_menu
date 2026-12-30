@@ -139,3 +139,34 @@ export function changeWeek(person, change) {
   const saved = JSON.parse(occ('user:setting', person, 'side_menu', 'use-scores'))
   occ('user:setting', person, 'side_menu', 'use-scores', JSON.stringify({ ...saved, week: change(saved.week) }))
 }
+
+/** Runs $script in the instance, as its administrator would on the server. */
+const onServer = (script, input = '') => execFileSync('docker', ['compose', 'exec', '-T', 'nextcloud', 'sh', '-c', script], { cwd: import.meta.dirname, input })
+
+/** Runs $body while the instance has a theme of $files, the text of each by its path. */
+export async function withTheme(files, body) {
+  try {
+    for (const [path, text] of Object.entries(files)) {
+      onServer(`mkdir -p "$(dirname themes/sample/${path})" && cat > themes/sample/${path}`, text)
+    }
+    occ('config:system:set', 'theme', '--value', 'sample')
+    await body()
+  } finally {
+    occ('config:system:delete', 'theme')
+    onServer('rm -rf themes/sample')
+  }
+}
+
+/** The file of a theme that has the plain side menu's image, $width × 38. */
+export const horizontalLogo = (width = 172) => ({
+  'apps/side_menu/img/logo-horizontal.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="38"><rect width="${width}" height="38" rx="8" fill="#fff"/></svg>`,
+})
+
+/** The point at the middle of what $locator shows. */
+export const centreOf = async (locator) => {
+  const { x, y, width, height } = await locator.boundingBox()
+  return { x: x + width / 2, y: y + height / 2 }
+}
+
+/** The page's first link, which is outside the menu. */
+export const skipLink = (page) => page.getByRole('link', { name: 'Saltar al contenido principal' })
