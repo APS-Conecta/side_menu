@@ -27,3 +27,8 @@ The suite's violet menu background, written by the installer as app configuratio
 (`background-color` / `background-color-to`) on every install. It survives app updates because
 it lives in the database, and it never enters this tree as a patch.
 _Avoid_: brand patch, fork customisation
+
+**Order**:
+How the side menu lists a person's apps, one per person: by name or by use. By name, the
+person's Nextcloud default app goes first and the rest follow in Spanish order. By use arrives
+with #48.

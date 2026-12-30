@@ -37,7 +37,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
           'app-menu-entry__hidden-label': hiddenLabels === 1,
           'app-menu-main__show-hovered': hiddenLabels === 2,
         }"
-        :style="makeStyle(app)"
       >
         <a
           :href="app.href"
@@ -72,7 +71,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
         :aria-label="app.name"
         :aria-current="app.id === activeApp ? 'page' : false"
         :href="app.href"
-        :style="makeStyle(app)"
         class="cm-standardmenu-app-menu-popover-entry app-menu-popover-entry"
       >
         <template #icon>
@@ -111,7 +109,6 @@ const appList = ref([])
 const targetBlankApps = ref(null)
 const hiddenLabels = ref(false)
 const topMenuApps = ref([])
-const appsOrder = ref([])
 const mainAppList = ref([])
 const popoverAppList = ref([])
 const activeApp = ref(null)
@@ -121,7 +118,6 @@ const setApps = (value) => {
   value.forEach((app) => {
     Array.from(topMenuApps.value).forEach((id) => {
       if (app.id === id) {
-        app.order = appsOrder.value.findIndex((element) => element === app.id) || null
         appList.value.push(app)
       }
     })
@@ -156,18 +152,10 @@ const appLimit = () => {
   return Math.max(0, Math.floor(maxWidth / 60))
 }
 
-const makeStyle = (app) => {
-  if (app.order !== null) {
-    return { order: app.order }
-  }
-
-  return {}
-}
-
 const computeLists = () => {
   const limit = appLimit()
   mainAppList.value = appList.value.slice(0, limit)
-  popoverAppList.value = appList.value.slice(limit).sort((a, b) => a.order - b.order)
+  popoverAppList.value = appList.value.slice(limit)
 }
 
 onMounted(async () => {
@@ -176,7 +164,6 @@ onMounted(async () => {
   targetBlankApps.value = config['target-blank-apps']
   hiddenLabels.value = config['top-menu-mouse-over-hidden-label']
   topMenuApps.value = config['top-menu-apps']
-  appsOrder.value = config['apps-order']
   activeApp.value = getActiveAppId()
   ready.value = true
 

@@ -60,7 +60,7 @@ class AppController extends Controller
         $hiddenApps = $this->config->getAppValueArray('big-menu-hidden-apps', '[]');
         $isForced = $this->config->getAppValueBool('force', '0');
         $userTopMenuApps = $this->config->getUserValueArray($user, 'top-menu-apps', '[]');
-        $apps = $this->appRepository->getOrderedApps($user);
+        $apps = $this->appRepository->getOrderedApps();
 
         if (!$isForced && !empty($userTopMenuApps)) {
             $topMenuApps = $userTopMenuApps;

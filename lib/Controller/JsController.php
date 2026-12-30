@@ -73,12 +73,12 @@ class JsController extends Controller
         $useAvatar = $this->config->getAppValueBool('use-avatar', '0');
         $isForced = $this->config->getAppValueBool('force', '0');
         $addLogoLink = $this->config->getAppValueBool('add-logo-link', '1');
-        $appsOrder = $this->config->getAppValueArray('apps-order', '[]');
+        $defaultApp = null;
         $avatar = null;
         $settings = null;
 
         if ($this->user) {
-            $userAppsOrder = $this->config->getUserValueArray($this->user, 'apps-order', '[]');
+            $defaultApp = $this->navigationManager->getDefaultEntryIdForUser($this->user);
             $userTopMenuApps = $this->config->getUserValueArray($this->user, 'top-menu-apps', '[]');
             $userTopSideMenuApps = $this->config->getUserValueArray($this->user, 'top-side-menu-apps', '[]');
 
@@ -88,10 +88,6 @@ class JsController extends Controller
 
             if (!empty($userTopSideMenuApps) && !$isForced) {
                 $topSideMenuApps = $userTopSideMenuApps;
-            }
-
-            if (!empty($userAppsOrder) && !$isForced) {
-                $appsOrder = $userAppsOrder;
             }
 
             $userTargetBlankMode = $this->config->getUserValueInt($this->user, 'target-blank-mode', '1');
@@ -144,7 +140,7 @@ class JsController extends Controller
             'side-with-categories' => $this->config->getAppValueBool('side-with-categories', '0'),
             'big-menu' => $this->config->getAppValueBool('big-menu', '0'),
             'big-menu-hidden-apps' => $this->config->getAppValueArray('big-menu-hidden-apps', '[]'),
-            'apps-order' => $appsOrder,
+            'default-app' => $defaultApp,
             'avatar' => $avatar,
             'top-menu-apps' => $topMenuApps,
             'top-side-menu-apps' => $topSideMenuApps,

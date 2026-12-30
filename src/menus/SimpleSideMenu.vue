@@ -74,6 +74,7 @@ import { useConfigStore } from '../store/config.js'
 import { useNavStore } from '../store/nav.js'
 import { isAppMatchingSearch } from '../lib/search.js'
 import { getActiveAppId } from '../lib/app.js'
+import { orderApps } from '../lib/order.js'
 
 import OpenerButton from '../components/OpenerButton'
 import SettingsButton from '../components/SettingsButton'
@@ -112,28 +113,11 @@ watch(apps, (val) => {
   document.querySelector('html').classList.toggle('cm-always-displayed', alwaysDisplayed.value && val.length)
 })
 
-function getFiltredAndSortedApps(items, order, topMenuApps, topSideMenuApps) {
-  const data = []
-
-  items.forEach((item) => {
-    if (topMenuApps.includes(item.id) && !topSideMenuApps.includes(item.id)) {
-      return
-    }
-
-    item.order = items.length + 1
-
-    order.forEach((id, key) => {
-      if (id === item.id) {
-        item.order = key + 1
-      }
-    })
-
-    data.push(item)
-  })
-
-  return data.sort((a, b) => {
-    return a.order < b.order ? -1 : 1
-  })
+function getFiltredAndSortedApps(items, first, topMenuApps, topSideMenuApps) {
+  return orderApps(
+    items.filter(({ id }) => !topMenuApps.includes(id) || topSideMenuApps.includes(id)),
+    first,
+  )
 }
 
 onMounted(async () => {
@@ -154,7 +138,7 @@ onMounted(async () => {
   openerHover.value = config['opener-hover'] && !isTouchDevice
   activeApp.value = getActiveAppId()
 
-  apps.value = getFiltredAndSortedApps(await navStore.getApps(), config['apps-order'], config['top-menu-apps'], config['top-side-menu-apps'])
+  apps.value = getFiltredAndSortedApps(await navStore.getApps(), config['default-app'], config['top-menu-apps'], config['top-side-menu-apps'])
 
   if (openerHover.value) {
     menu.value.addEventListener('mouseleave', () => emit('close'))
