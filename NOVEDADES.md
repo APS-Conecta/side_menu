@@ -2,6 +2,19 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # Novedades de Menú personalizado
 
+## 6.3.0 - 2026-12-30
+
+- El buscador del menú se parece al de la barra superior de Nextcloud. Las tildes no importan: «epidemiologia» encuentra Epidemiología. Un botón borra lo que escribiste. Si ninguna aplicación coincide, el menú te lo dice.
+- El logo está al lado del botón del menú y la lista empieza más arriba, así que ves más aplicaciones de una vez.
+- Las aplicaciones aparecen por nombre. La primera es siempre la que se abre cuando entras.
+- Junto al buscador hay un botón para ordenarlas: «Por nombre» o «Más usadas». Tu elección se guarda y la encuentras en cualquier computador.
+- «Más usadas» sale solo de tu propio uso, y lo de las últimas semanas pesa más. Ninguna pantalla le muestra ese uso a nadie, tampoco a tu jefatura ni a quien administra.
+- El menú se cierra con Escape o con un clic fuera de él.
+- Si los ajustes del menú no llegan a la primera, la página los vuelve a pedir sola, hasta tres veces. El botón del menú aparece apenas llegan.
+- Si usas un lector de pantalla, oyes el nombre de cada botón del menú y de sus páginas de ajustes.
+- Ya no se ordenan las aplicaciones a mano: esa lista salió de los ajustes.
+- Si administras el menú, no tienes que configurar nada. Los colores y los demás ajustes quedan como estaban.
+
 ## 6.2.3 - 2026-12-26
 
 - El botón del menú aparece aunque la lista de aplicaciones no llegue. La página vuelve a pedirla sola y cada vez que abres el menú.
