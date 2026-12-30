@@ -19,6 +19,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
     ref="menu"
     class="cm--simplesidemenu"
     :class="{ open: open }"
+    @mousemove="followPointer"
+    @touchstart.passive="isOverOpener = false"
   >
     <div class="cm-header">
       <OpenerButton
@@ -31,6 +33,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
         :classes="{ avatardiv: false }"
         :image="useAvatarAsLogo ? avatar : logo"
         :link="logoLink"
+        :style="{ pointerEvents: isOverOpener ? 'none' : null }"
       />
       <SettingsButton
         v-if="settings && open"
@@ -117,6 +120,23 @@ const apps = computed(() => orderApps(items.value, defaultApp.value, order.value
 const menu = useTemplateRef('menu')
 const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
 
+// With opening on hover, the logo comes up under a pointer that is going to the top bar's button.
+// Until the pointer leaves the button's place, a press there is not the logo's. A touch that begins
+// on the open menu is.
+const opensOnHover = ref(false)
+const isOverOpener = ref(false)
+
+watch(
+  () => open,
+  (value) => {
+    isOverOpener.value = value && opensOnHover.value && document.querySelector('#header .cm-opener:hover') !== null
+  },
+)
+
+const followPointer = ({ clientX, clientY }) => {
+  isOverOpener.value = isOverOpener.value && document.elementsFromPoint(clientX, clientY).some((element) => element.matches('#header .cm-opener'))
+}
+
 watch(apps, (val) => {
   document.querySelector('html').classList.toggle('cm-always-displayed', alwaysDisplayed.value && val.length)
 })
@@ -151,7 +171,8 @@ onMounted(async () => {
 
   logoLink.value = config['logo-link']
   settings.value = config['settings']
-  openerHover.value = config['opener-hover'] && !isTouchDevice
+  opensOnHover.value = config['opener-hover']
+  openerHover.value = opensOnHover.value && !isTouchDevice
   activeApp.value = getActiveAppId()
 
   defaultApp.value = config['default-app']
