@@ -4,6 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
   <NcActions
+    ref="actions"
     v-model:open="listOpen"
     class="cm-order"
     :class="{ 'cm-order--pressed': listOpen || order === 'use' }"
@@ -30,7 +31,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       v-model="order"
       type="radio"
       :value="value"
-      close-after-click
+      @click="actions.closeMenu()"
     >
       {{ label }}
     </NcActionButton>
@@ -38,7 +39,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, useTemplateRef, watch } from 'vue'
 import { NcActions, NcActionButton } from '@nextcloud/vue'
 import { translate as t } from '@nextcloud/l10n'
 
@@ -54,6 +55,8 @@ const orders = [
   ['use', t('side_menu', 'Most used')],
 ]
 const listOpen = ref(false)
+// Its closeMenu() gives the focus back to the button, which `close-after-click` does not.
+const actions = useTemplateRef('actions')
 
 // The list is drawn outside the menu, and would stay on the page without it.
 watch(

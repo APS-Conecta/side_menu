@@ -140,7 +140,7 @@ test('the button, its two entries and closing work from the keyboard, and the op
   await signIn(page, newPerson(), password)
   await openApp(page, 'photos', { dashboard: 1, photos: 1 })
   await page.goto('/settings/user')
-  const before = page.getByRole('link', { name: 'Saltar al contenido principal' })
+  const before = page.getByRole('link', { name: 'Editar la visibilidad de su perfil' })
   const open = async () => {
     await before.focus()
     await page.keyboard.press('Control+o')
@@ -209,7 +209,7 @@ test('with no scores the apps go by name and no error is shown, and an order tha
   const person = newPerson()
   occ('user:setting', person, 'side_menu', 'order', 'use')
   await signIn(page, person, password)
-  await openApp(page, 'photos', { dashboard: 1, photos: 1 })
+  await openApp(page, 'files', { dashboard: 1, files: 1 })
   await page.route('**/apps/side_menu/use', (route) => route.abort())
   const failed = page.waitForEvent('requestfailed', (request) => request.url().endsWith('/apps/side_menu/use') && request.method() === 'GET')
   const menu = await openMenuAnew(page)
