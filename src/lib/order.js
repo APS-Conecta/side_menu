@@ -3,5 +3,9 @@
 
 import { compareText } from '../aps/filters.js'
 
-/** The apps by name, in Spanish order; the one whose id is `first`, when given, goes before them. */
-export const orderApps = (apps, first) => [...apps].sort((a, b) => (b.id === first) - (a.id === first) || compareText(a.name, b.name))
+/**
+ * The apps by their score in `scores`, from high to low, and those with the same one, or none, by
+ * name in Spanish order; the one whose id is `first`, when given, goes before them.
+ */
+export const orderApps = (apps, first, scores = {}) =>
+  [...apps].sort((a, b) => (b.id === first) - (a.id === first) || (scores[b.id] ?? 0) - (scores[a.id] ?? 0) || compareText(a.name, b.name))

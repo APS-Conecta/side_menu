@@ -286,9 +286,52 @@
       display: flex;
     }
 
-    // The closed strip of the always visible menu keeps the search box's place.
-    &:not(.open) .cm-search {
+    // The closed strip of the always visible menu keeps the place of the search box and the order button.
+    &:not(.open) .cm-tools {
       visibility: hidden;
+    }
+
+    .cm-tools {
+      display: flex;
+      width: 100%;
+    }
+
+    .cm-search {
+      flex: 1;
+      min-width: 0;
+      padding-right: 6px;
+
+      // The text with no match has the whole row, also under the order button.
+      p {
+        margin-right: -40px;
+      }
+    }
+
+    // !important where Nextcloud's own rules for its buttons are more specific.
+    .cm-order {
+      height: 34px;
+      margin: 2px 8px 8px auto;
+
+      button {
+        width: 34px !important;
+        min-width: 0;
+        height: 34px;
+        min-height: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        color: var(--side-menu-text-color, #fff);
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1) !important;
+        }
+      }
+
+      &--pressed button,
+      &--pressed button:hover {
+        background: rgba(255, 255, 255, 0.18) !important;
+      }
     }
 
     .cm-header {

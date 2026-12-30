@@ -91,6 +91,11 @@ class PersonalSettingController extends Controller
             $doSave = false;
         }
 
+        // The order of the apps belongs to the person, also where an administrator forces the rest.
+        if ('order' === $name) {
+            $doSave = in_array($value, ['name', 'use'], true);
+        }
+
         if ($doSave) {
             $this->config->setUserValue($user->getUid(), Application::APP_ID, $name, $value);
 

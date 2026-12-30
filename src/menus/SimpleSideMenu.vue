@@ -38,11 +38,18 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
         :label="settings.name"
         :avatar="settings.avatar"
       />
-      <AppSearch
-        v-if="showSearchForm"
-        v-model="search"
-        :no-match="!containsAppsMatchingSearch(apps, search)"
-      />
+      <div class="cm-tools">
+        <AppSearch
+          v-if="showSearchForm"
+          v-model="search"
+          :no-match="!containsAppsMatchingSearch(apps, search)"
+        />
+        <OrderButton
+          v-model="order"
+          :menu-open="open"
+          @update:model-value="saveOrder"
+        />
+      </div>
     </div>
 
     <ul class="cm-apps">
@@ -65,7 +72,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script setup>
-import { ref, useTemplateRef, onMounted, watch } from 'vue'
+import { computed, ref, useTemplateRef, onMounted, watch } from 'vue'
 import { useConfigStore } from '../store/config.js'
 import { useNavStore } from '../store/nav.js'
 import { containsAppsMatchingSearch, isAppMatchingSearch } from '../lib/search.js'
@@ -76,6 +83,7 @@ import OpenerButton from '../components/OpenerButton'
 import SettingsButton from '../components/SettingsButton'
 import SideMenuApp from '../components/SideMenuApp'
 import AppSearch from '../components/AppSearch'
+import OrderButton from '../components/OrderButton'
 import MenuLogo from '../components/MenuLogo'
 
 const { open } = defineProps({
@@ -101,7 +109,11 @@ const displayLogo = ref(false)
 const useAvatarAsLogo = ref(false)
 const showSearchForm = ref(true)
 const search = ref('')
-const apps = ref([])
+const items = ref([])
+const defaultApp = ref(null)
+const order = ref('name')
+const scores = ref({})
+const apps = computed(() => orderApps(items.value, defaultApp.value, order.value === 'use' ? scores.value : undefined))
 const menu = useTemplateRef('menu')
 const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
 
@@ -109,11 +121,19 @@ watch(apps, (val) => {
   document.querySelector('html').classList.toggle('cm-always-displayed', alwaysDisplayed.value && val.length)
 })
 
-function getFiltredAndSortedApps(items, first, topMenuApps, topSideMenuApps) {
-  return orderApps(
-    items.filter(({ id }) => !topMenuApps.includes(id) || topSideMenuApps.includes(id)),
-    first,
-  )
+watch(order, async (value) => {
+  if (value === 'use') {
+    scores.value = await navStore.getScores()
+  }
+})
+
+const saveOrder = async (value) => {
+  const saved = await configStore.saveOrder(value)
+
+  // Another choice may have come meanwhile.
+  if (order.value === value) {
+    order.value = saved
+  }
 }
 
 onMounted(async () => {
@@ -134,7 +154,10 @@ onMounted(async () => {
   openerHover.value = config['opener-hover'] && !isTouchDevice
   activeApp.value = getActiveAppId()
 
-  apps.value = getFiltredAndSortedApps(await navStore.getApps(), config['default-app'], config['top-menu-apps'], config['top-side-menu-apps'])
+  defaultApp.value = config['default-app']
+  order.value = config['order']
+
+  items.value = (await navStore.getApps()).filter(({ id }) => !config['top-menu-apps'].includes(id) || config['top-side-menu-apps'].includes(id))
 
   if (openerHover.value) {
     menu.value.addEventListener('mouseleave', () => emit('close'))
