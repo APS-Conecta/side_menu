@@ -173,15 +173,17 @@ test('with the request blocked, the app and the menu work and no error is shown'
   const errors = []
   const blocked = []
   page.on('pageerror', (error) => errors.push(error.message))
-  await page.route('**/apps/side_menu/use', (route) => {
-    blocked.push(route.request().postDataJSON().app)
-    return route.abort()
+  page.on('requestfailed', (request) => {
+    if (request.url().endsWith('/apps/side_menu/use')) {
+      blocked.push(request.postDataJSON().app)
+    }
   })
+  await page.route('**/apps/side_menu/use', (route) => route.abort())
   await signIn(page, newPerson(), password)
   await (await openMenu(page)).getByRole('link', { name: 'Archivos' }).click()
   await expect(page.getByRole('button', { name: 'Nuevo' })).toBeVisible()
   await openMenu(page)
-  expect(blocked).toEqual(['dashboard', 'files'])
+  await expect.poll(() => blocked).toEqual(['dashboard', 'files'])
   await expect(page.locator('.toastify')).toHaveCount(0)
   expect(errors).toEqual([])
 })

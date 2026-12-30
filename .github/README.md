@@ -12,8 +12,9 @@ Custom Menu, el menú lateral de Nextcloud de Simon Vieille, continuado como rep
 
 - Cambia la presentación del menú principal de Nextcloud: un panel a la izquierda, con o sin categorías, o un menú grande en la parte superior.
 - En las Configuraciones de administración se eligen la presentación del menú, sus colores (`background-color` y `background-color-to`) y las aplicaciones del menú superior; cada persona puede desactivar el menú y elegir las del menú superior, salvo cuando la administración fuerza su configuración (`force`).
-- Respecto del original 6.2.1, los 17 archivos PHP de `lib/` declaran tipos estrictos (`declare(strict_types=1)`) y las 19 llamadas a `in_array` comparan en modo estricto.
+- Respecto del original 6.2.1, los 19 archivos PHP de `lib/` declaran tipos estrictos (`declare(strict_types=1)`) y las 19 llamadas a `in_array` comparan en modo estricto.
 - Respecto del original, el menú muestra las aplicaciones por nombre, en el orden del español, y no en un orden armado a mano; el menú lateral sin categorías pone primero la aplicación predeterminada de Nextcloud.
+- Respecto del original, el menú cuenta el uso que cada persona hace de las aplicaciones: guarda un puntaje por aplicación y el número de la semana, sin fecha ni hora de uso, y en el menú cada persona lee solo sus propios puntajes.
 - Respecto del original, se publica como versión firmada de este repositorio, verificable con la clave pública de aplicaciones de la suite (`apps.pub`) y sin `appinfo/signature.json`; el `js/` publicado se compila desde `src/` en cada versión.
 
 ## Estructura
