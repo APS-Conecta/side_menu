@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { randomUUID } from 'node:crypto'
-import { expect, menuButton, occ, openMenu, signIn, test as base } from './support.mjs'
+import { expect, layouts, menuButton, occ, openMenu, signIn, test as base } from './support.mjs'
 
 const password = 'sample-person'
 
@@ -49,11 +49,7 @@ function changeWeek(person, change) {
   occ('user:setting', person, 'side_menu', 'use-scores', JSON.stringify({ ...saved, week: change(saved.week) }))
 }
 
-for (const [layout, setting] of [
-  ['plain side menu', null],
-  ['side menu with categories', 'side-with-categories'],
-  ['wide menu', 'big-menu'],
-]) {
+for (const [layout, setting] of layouts) {
   test(`with the ${layout}, an app opened from the menu and one from a direct link count one use each`, async ({ page, newPerson, setSetting }) => {
     if (setting) {
       setSetting(setting, '1')
@@ -143,7 +139,12 @@ test('a saved week that is still to come changes no score, and one that cannot b
   await openApp(page, 'photos', { photos: 1 })
 })
 
-test("a request for an app that is not the person's, with no session or with no request token changes nothing", async ({ page, playwright, baseURL, newPerson }) => {
+test("a request for an app that is not the person's, with no session or with no request token changes nothing", async ({
+  page,
+  playwright,
+  baseURL,
+  newPerson,
+}) => {
   await signIn(page, newPerson(), password)
   await expectScores(page, { dashboard: 1 })
   occ('app:enable', 'office', '--groups', 'admin')
