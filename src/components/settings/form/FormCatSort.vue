@@ -17,7 +17,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 <template>
   <div class="cm-settings-form-catsort">
     <NcButton
-      aria-label="t('side_menu', 'Sort')"
       variant="primary"
       @click="openModal"
     >

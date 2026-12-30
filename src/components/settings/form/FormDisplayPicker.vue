@@ -31,19 +31,23 @@
       <img
         v-if="is(false, false, false)"
         :src="DefaultImg"
+        alt=""
       />
       <img
         v-if="is(true, false, false)"
         :src="AlwaysDisplayedImg"
+        alt=""
       />
       <img
         v-if="is(false, true, false)"
         class="side-menu-display"
         :src="TopWideImg"
+        alt=""
       />
       <img
         v-if="is(false, false, true)"
         :src="SideMenuWithCategoriesImg"
+        alt=""
       />
     </p>
   </div>

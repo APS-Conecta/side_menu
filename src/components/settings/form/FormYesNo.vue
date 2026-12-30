@@ -19,11 +19,14 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
     v-model="model"
     class="cm-settings-form-yesno"
     type="switch"
+    :aria-labelledby="labelId"
   />
 </template>
 
 <script setup>
 import { NcCheckboxRadioSwitch } from '@nextcloud/vue'
+import { inject } from 'vue'
 
 const model = defineModel({ type: Boolean })
+const labelId = inject('settingLabelId', undefined)
 </script>
