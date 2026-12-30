@@ -23,7 +23,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
       'cm-settings-item-label--middle': middle,
     }"
   >
-    {{ t('side_menu', label) }}
+    <span :id="labelId">{{ t('side_menu', label) }}</span>
 
     <template v-if="help">
       <br />
@@ -37,6 +37,9 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script setup>
+import { inject } from 'vue'
+
+const labelId = inject('settingLabelId', undefined)
 const { short, label } = defineProps({
   short: {
     type: Boolean,

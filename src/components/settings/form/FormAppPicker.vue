@@ -17,7 +17,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 <template>
   <div class="cm-settings-form-apppicker">
     <NcButton
-      aria-label="t('side_menu', 'Select apps')"
       variant="primary"
       @click="openModal"
     >

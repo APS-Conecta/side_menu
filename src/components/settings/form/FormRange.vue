@@ -27,6 +27,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
       type="range"
       :min="min"
       :max="max"
+      :aria-labelledby="labelId"
     />
 
     <em
@@ -38,7 +39,10 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script setup>
+import { inject } from 'vue'
+
 const model = defineModel({ type: Number })
+const labelId = inject('settingLabelId', undefined)
 
 defineProps({
   prepend: {

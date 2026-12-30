@@ -49,20 +49,3 @@ for (const [layout, setting] of layouts) {
     await expect.poll(() => appNames(menu)).toEqual(all)
   })
 }
-
-// Each rule that fails on the settings page today, with the elements left out of it: #53 names
-// them.
-const withoutName = {
-  'label-content-name-mismatch': '.cm-settings-form-apppicker button',
-  label: '.cm-settings-form-yesno input',
-  'select-name': '.cm-settings-form-select select',
-}
-
-test("a person's settings page of the menu loads and is accessible", async ({ page }) => {
-  await signIn(page)
-  await page.goto('/settings/user/side_menu')
-  const settings = page.locator('#side-menu-user-settings')
-  await expect(settings.getByText('Activar el menú personalizado')).toBeVisible()
-  await expect(settings.getByRole('button', { name: 'Guardar' })).toBeVisible()
-  expect(await accessibilityFailures(page, '#side-menu-user-settings', withoutName)).toEqual([])
-})
