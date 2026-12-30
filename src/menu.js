@@ -22,6 +22,7 @@ import '@formatjs/intl-segmenter/polyfill.js'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { createElement, waitContainer } from './lib/dom.js'
+import { countUses } from './lib/use.js'
 
 import StandardMenu from './menus/StandardMenu'
 import MenuContainer from './menus/MenuContainer'
@@ -52,3 +53,5 @@ waitContainer('#header .app-menu').then((container) => {
   app.mixin({ methods: { t, n } })
   app.mount(menu)
 })
+
+countUses()

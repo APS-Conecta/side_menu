@@ -16,6 +16,11 @@ The `js/` directory: what the browser loads, built from `src/`. The release buil
 packs, and git never holds it.
 _Avoid_: compiled assets
 
+**Use**:
+Entering an app, from anywhere: the menu, «Inicio», a link or a notification. Moving inside the
+app, or reloading it, is the same use. The menu counts each person's uses for that person alone,
+and recent weeks count more.
+
 **The freeze**:
 The period from 2026-08-13 during which the suite carried the 6.0.1 tarball baked into its
 images, while upstream published 6.1.0 (2026-09-07) and 6.2.0 (2026-09-18) at gitnet.fr. The
