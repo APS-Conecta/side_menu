@@ -16,7 +16,11 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 -->
 <template>
   <template v-if="display && hasApps">
-    <PageLoader v-if="hasPageLoader" />
+    <!-- The bar lies over the menu's top edge: a click there is the menu's. -->
+    <PageLoader
+      v-if="hasPageLoader"
+      style="pointer-events: none"
+    />
     <TopWideMenu
       v-if="display === 'big-menu'"
       id="side-menu"

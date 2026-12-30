@@ -55,7 +55,7 @@ for (const [layout, setting] of [
 
   test(`a click outside closes the ${layout} without moving the focus, and one inside does not`, async ({ page, setSetting }) => {
     const { menu, search } = await openLayout(page, setSetting, setting)
-    // The header's corner holds no app and no button.
+    // The header's corner holds no app and no button, and the page's loading bar lies over it.
     const header = await menu.locator('.cm-header').boundingBox()
     await page.mouse.click(header.x + 2, header.y + 2)
     await search.fill('foto')
@@ -74,11 +74,13 @@ for (const [layout, setting] of [
   })
 }
 
-test('a link clicked outside the menu opens', async ({ page, setSetting }) => {
-  const { search } = await openLayout(page, setSetting, null)
-  await page.getByRole('link', { name: /Ecosystem\.odp/ }).click()
-  await expect(search).toBeHidden()
-  await expect(page).toHaveURL(/\/apps\/files\//)
+test('a link clicked outside the menu opens', async ({ page }) => {
+  await signIn(page)
+  await page.goto('/settings/user')
+  const menu = await openMenu(page)
+  await page.getByRole('link', { name: 'Editar la visibilidad de su perfil' }).click()
+  await expect(page).toHaveURL(/#profile-visibility$/)
+  await expect(menu).toBeHidden()
 })
 
 test('Escape closes only the menu, and with the menu closed it stays with Nextcloud', async ({ page }) => {
