@@ -108,6 +108,10 @@ const toggleMenu = async (value) => {
 
 // The pointer passing over the menu opens it without taking the focus.
 const openMenu = () => {
+  if (!isOpen.value) {
+    previousFocus = document.activeElement
+  }
+
   isOpen.value = hasApps.value
 }
 

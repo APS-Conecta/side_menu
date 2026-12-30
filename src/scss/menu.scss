@@ -286,6 +286,33 @@
       display: flex;
     }
 
+    // With the id, !important wins over a theme's own !important rule for the focus.
+    &#side-menu :focus-visible {
+      outline: 2px solid var(--side-menu-text-color, #fff) !important;
+      outline-offset: 1px !important;
+      box-shadow: none !important;
+    }
+
+    // The list would cut a ring outside its apps.
+    &#side-menu .cm-app a:focus-visible {
+      outline-offset: -2px !important;
+    }
+
+    // The search box has its own frame.
+    &#side-menu .cm-search input:focus-visible {
+      outline: none !important;
+    }
+
+    // Centred in the strip: beside a scrollbar the icons need the room of the list's padding.
+    &:not(.open) .cm-apps {
+      padding: 0;
+    }
+
+    &:not(.open) .cm-app {
+      max-width: 34px;
+      margin: 0 auto;
+    }
+
     // The closed strip of the always visible menu keeps the place of the search box and the order button.
     &:not(.open) .cm-tools {
       visibility: hidden;
@@ -396,7 +423,7 @@
 
       a {
         padding: 0 8px !important;
-        // The focus has Nextcloud's outline: only the current app and the pointer have a background.
+        // The focus has the menu's ring: only the current app and the pointer have a background.
         background: none;
         border-radius: 8px;
         line-height: 40px;
