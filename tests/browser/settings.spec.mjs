@@ -73,6 +73,25 @@ for (const [section, controls] of Object.entries({
   })
 }
 
+test("the administrator's page keeps the menu's own navigation in view while a section scrolls to its end", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await signIn(page, 'admin')
+  await page.goto('/settings/admin/side_menu')
+  const navigation = page.locator('.cm-settings-nav')
+  await navigation.getByRole('link', { name: 'Panel', exact: true }).click()
+  const settings = page.locator('#side-menu-admin-settings')
+  const save = settings.getByRole('button', { name: 'Guardar', exact: true })
+  await expect(save).toBeVisible()
+  await expect(save).not.toBeInViewport()
+
+  const firstEntry = navigation.getByRole('link', { name: 'Global', exact: true })
+  const { y } = await firstEntry.boundingBox()
+  await settings.getByRole('heading', { name: 'Panel', exact: true }).hover()
+  await page.mouse.wheel(0, 2000)
+  await expect(save).toBeInViewport({ ratio: 1 })
+  expect((await firstEntry.boundingBox()).y).toBe(y)
+})
+
 for (const [width, height] of [
   [1280, 720],
   [390, 844],
