@@ -11,7 +11,7 @@
 - «Más usadas» sale solo de tu propio uso, y lo de las últimas semanas pesa más. Ninguna pantalla le muestra ese uso a nadie, tampoco a tu jefatura ni a quien administra.
 - El menú se cierra con Escape o con un clic fuera de él.
 - Si los ajustes del menú no llegan a la primera, la página los vuelve a pedir sola, hasta tres veces. El botón del menú aparece apenas llegan.
-- Si usas un lector de pantalla, oyes el nombre de cada botón del menú y de sus páginas de ajustes.
+- Si usas un lector de pantalla, oyes el nombre de cada botón del menú y de tu página de ajustes.
 - Ya no se ordenan las aplicaciones a mano: esa lista salió de los ajustes.
 - Si administras el menú, no tienes que configurar nada. Los colores y los demás ajustes quedan como estaban.
 
