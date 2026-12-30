@@ -69,3 +69,13 @@ export async function accessibilityFailures(page, region, leftOut = {}) {
 }
 
 export { occ }
+
+/** Each layout of the menu, with the administrator setting that turns it on. */
+export const layouts = [
+  ['plain side menu', null],
+  ['side menu with categories', 'side-with-categories'],
+  ['wide menu', 'big-menu'],
+]
+
+/** The names of the apps that $menu shows, sorted. */
+export const appNames = async (menu) => (await menu.getByRole('listitem').allInnerTexts()).map((name) => name.trim()).sort()
