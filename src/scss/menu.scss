@@ -149,12 +149,6 @@
     }
   }
 
-  // The list keeps this row's height free under the header and the logo.
-  &-logo + &-search {
-    position: absolute;
-    top: 160px;
-  }
-
   &-categories {
     max-height: calc(100vh - 55px);
     overflow: auto;
@@ -215,21 +209,9 @@
   }
 
   &-apps {
-    top: 49px;
-    bottom: 0;
-    z-index: 2200;
-    position: fixed;
     width: 100%;
     max-width: 290px;
     overflow: auto;
-
-    &.side-menu-apps-list--with-logo {
-      top: 160px;
-    }
-
-    &.side-menu-apps-list--with-search {
-      margin-top: 44px;
-    }
   }
 
   &-app {
@@ -296,13 +278,100 @@
     }
   }
 
-  &-logo {
-    text-align: center;
-    clear: both;
+  // The header is as high as its rows, and the list takes the rest.
+  &--simplesidemenu {
+    flex-direction: column;
 
-    img {
-      max-width: 60%;
-      max-height: 100px;
+    &.open {
+      display: flex;
+    }
+
+    // The closed strip of the always visible menu keeps the search box's place.
+    &:not(.open) .cm-search {
+      visibility: hidden;
+    }
+
+    .cm-header {
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 50px;
+      padding: 0;
+    }
+
+    // Its centre is that of the top bar's button, so that it doesn't move when the menu opens.
+    .cm-opener {
+      width: 34px !important;
+      height: 34px !important;
+      min-height: 0;
+      margin: 7px 8px 9px 6px !important;
+      background-position: center;
+      border-radius: 8px !important;
+    }
+
+    .cm-logo {
+      flex: 1;
+      height: 50px;
+      line-height: 50px;
+
+      &:first-child {
+        margin-left: 8px;
+      }
+
+      img {
+        max-width: 100%;
+        max-height: 36px;
+        vertical-align: middle;
+      }
+    }
+
+    .cm-setting {
+      height: 34px;
+      margin: 8px 8px 8px auto;
+
+      a {
+        padding: 1px;
+        border-radius: 50%;
+      }
+
+      img {
+        margin: 0;
+      }
+    }
+
+    .cm-logo + .cm-setting {
+      margin-left: 6px;
+    }
+
+    .cm-apps {
+      flex: 1;
+      box-sizing: border-box;
+      padding: 0 8px;
+    }
+
+    .cm-app {
+      border-radius: 8px;
+
+      a {
+        padding: 0 8px !important;
+        // The focus has Nextcloud's outline: only the current app and the pointer have a background.
+        background: none;
+        border-radius: 8px;
+        line-height: 40px;
+      }
+
+      a:hover,
+      &:active {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      &.active {
+        background: var(--side-menu-current-app-highlight);
+        font-weight: bold;
+      }
+
+      &-icon {
+        margin-right: 12px;
+      }
     }
   }
 
@@ -368,12 +437,11 @@
   }
 
   .cm {
-    display: block;
+    display: flex;
     width: 50px;
 
     &-apps {
       width: 50px;
-      top: 49px;
 
       &:hover {
         overflow: auto;
@@ -381,7 +449,6 @@
     }
 
     &-header {
-      height: 49px;
       width: 50px;
     }
 
