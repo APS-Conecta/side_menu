@@ -151,7 +151,18 @@ class JsController extends Controller
             'target-blank-apps' => $targetBlankApps,
             'settings' => $settings,
             'logo' => $this->themingDefaults->getLogo(),
+            'horizontal-logo' => $this->getHorizontalLogo(),
             'logo-link' => $addLogoLink ? $indexUrl : null,
         ];
+    }
+
+    /** The plain side menu's own logo, which the active theme supplies, or null when it has none. */
+    protected function getHorizontalLogo(): ?string
+    {
+        try {
+            return $this->urlGenerator->imagePath('side_menu', 'logo-horizontal.svg');
+        } catch (\RuntimeException) {
+            return null;
+        }
     }
 }

@@ -1,19 +1,9 @@
 // SPDX-FileCopyrightText: 2026 APS Conecta
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { accessibilityFailures, appNames, expect, layouts, openMenu, signIn, test } from './support.mjs'
+import { accessibilityFailures, addApps, appNames, expect, layouts, openMenu, signIn, test } from './support.mjs'
 
 const accented = 'Epidemiología'
-
-/** Adds an app with an accent in its name, which a plain Nextcloud lacks, to the menu's list. */
-async function addAccentedApp(page) {
-  await page.route('**/apps/side_menu/nav/items', async (route) => {
-    const response = await route.fetch()
-    const { items } = await response.json()
-    items[0].apps.epidemiologia = { ...Object.values(items[0].apps)[0], id: 'epidemiologia', name: accented }
-    await route.fulfill({ response, json: { items } })
-  })
-}
 
 const bottomOf = async (locator) => {
   const { y, height } = await locator.boundingBox()
@@ -26,7 +16,7 @@ for (const [layout, setting] of layouts) {
       if (setting) {
         setSetting(setting, '1')
       }
-      await addAccentedApp(page)
+      await addApps(page, [accented])
     })
 
     test('the search ignores accents, capitals and outer spaces, and × clears it', async ({ page }) => {

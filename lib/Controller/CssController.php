@@ -111,6 +111,10 @@ class CssController extends Controller
                         'current-app-background-color',
                         $darkenPrimaryColor2
                     ),
+                    'current-app-highlight' => $this->config->getAppValue(
+                        'current-app-background-color',
+                        'rgba(255, 255, 255, 0.14)'
+                    ),
                     'loader-color' => $this->config->getAppValue('loader-color', $lightenPrimaryColor),
                     'text-color' => $this->config->getAppValue('text-color', $textColor),
                     'opener' => $this->config->getAppValue('opener', 'side-menu-opener'),
@@ -123,6 +127,10 @@ class CssController extends Controller
                     'current-app-background-color' => $this->config->getAppValue(
                         'dark-mode-current-app-background-color',
                         $darkenPrimaryColor2
+                    ),
+                    'current-app-highlight' => $this->config->getAppValue(
+                        'dark-mode-current-app-background-color',
+                        'rgba(255, 255, 255, 0.14)'
                     ),
                     'loader-color' => $this->config->getAppValue('dark-mode-loader-color', $lightenPrimaryColor),
                     'text-color' => $this->config->getAppValue('dark-mode-text-color', $textColor),

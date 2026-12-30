@@ -17,18 +17,10 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 <template>
   <div
     ref="menu"
+    class="cm--simplesidemenu"
     :class="{ open: open }"
   >
-    <div
-      v-if="settings || displayLogo || open || !openerHover"
-      class="cm-header"
-    >
-      <SettingsButton
-        v-if="settings && open"
-        :href="settings.href"
-        :label="settings.name"
-        :avatar="settings.avatar"
-      />
+    <div class="cm-header">
       <OpenerButton
         v-if="!openerHover || isTouchDevice"
         @click="$emit('toggle')"
@@ -40,17 +32,20 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
         :image="useAvatarAsLogo ? avatar : logo"
         :link="logoLink"
       />
+      <SettingsButton
+        v-if="settings && open"
+        :href="settings.href"
+        :label="settings.name"
+        :avatar="settings.avatar"
+      />
       <AppSearch
-        v-if="showSearchForm && open"
+        v-if="showSearchForm"
         v-model="search"
         :no-match="!containsAppsMatchingSearch(apps, search)"
       />
     </div>
 
-    <ul
-      class="cm-apps"
-      :class="{ 'side-menu-apps-list--with-logo': displayLogo, 'side-menu-apps-list--with-search': showSearchForm }"
-    >
+    <ul class="cm-apps">
       <template
         v-for="(app, key) in apps"
         :key="key"
@@ -130,7 +125,7 @@ onMounted(async () => {
   showSearchForm.value = config['show-search-form']
 
   avatar.value = config['avatar']
-  logo.value = config['logo']
+  logo.value = config['horizontal-logo'] ?? config['logo']
   useAvatarAsLogo.value = config['use-avatar']
   displayLogo.value = config['display-logo'] && !alwaysDisplayed.value && ((!useAvatarAsLogo.value && logo.value) || (useAvatarAsLogo.value && avatar.value))
 
