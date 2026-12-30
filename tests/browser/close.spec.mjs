@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 APS Conecta
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { expect, layouts, openMenu, signIn, test } from './support.mjs'
+import { allLayouts, expect, openMenu, signIn, test } from './support.mjs'
 
 const skipLink = (page) => page.getByRole('link', { name: 'Saltar al contenido principal' })
 
@@ -33,7 +33,7 @@ async function openLayout(page, setSetting, setting) {
   return { menu, search }
 }
 
-for (const [layout, setting] of [...layouts, ['always-visible side menu', 'always-displayed']]) {
+for (const [layout, setting] of allLayouts) {
   test(`Escape closes the ${layout} from the first app and from the search box, and the focus returns`, async ({ page, setSetting }) => {
     const { menu, search } = await openLayout(page, setSetting, setting)
     await page.keyboard.press('Escape')
