@@ -63,6 +63,25 @@ test('«Más usadas» puts the app opened most after the default app, holds in a
   await chooseOrder(page, menu, 'Más usadas')
   await expect(appsOf(menu)).toHaveText(byUse)
   expect(asked).toHaveLength(1)
+
+  // The answer to an earlier choice, held until a newer one is saved, does not undo it.
+  const { promise: held, resolve: hold } = Promise.withResolvers()
+  await page.route('**/apps/side_menu/user/valueSet', async (route) =>
+    route.request().postDataJSON().value === 'name' ? hold({ route, response: await route.fetch() }) : route.continue(),
+  )
+  await orderButton(menu).click()
+  await orderEntry(page, 'Por nombre').click()
+  const { route, response } = await held
+  await expect(appsOf(menu)).toHaveText(byName)
+  await chooseOrder(page, menu, 'Más usadas')
+  await route.fulfill({ response })
+  const late = await route.request().response()
+  expect(late.status()).toBe(200)
+  await late.finished()
+  await expect(appsOf(menu)).toHaveText(byUse)
+  await expectPressed(page, menu, true)
+  await page.unrouteAll()
+
   await chooseOrder(page, menu, 'Por nombre')
   await expect(appsOf(await openMenuAnew(page))).toHaveText(byName)
 })
@@ -131,6 +150,10 @@ test('with opening on hover, choosing an order with the mouse leaves the menu op
   await orderButton(menu).click()
   await orderEntry(page, 'Por nombre').hover()
   await expect(menu).toBeVisible()
+  await page.mouse.move(150, 600)
+  await expect(menu).toBeVisible()
+  await expect(listOfOrders(page)).toBeVisible()
+  await orderEntry(page, 'Por nombre').hover()
   await page.mouse.move(1200, 700)
   await expect(menu).toBeHidden()
   await expect(listOfOrders(page)).toHaveCount(0)
