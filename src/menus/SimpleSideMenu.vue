@@ -29,10 +29,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
         :label="settings.name"
         :avatar="settings.avatar"
       />
-      <AppSearch
-        v-if="showSearchForm && open"
-        v-model="search"
-      />
       <OpenerButton
         v-if="!openerHover || isTouchDevice"
         @click="$emit('toggle')"
@@ -44,11 +40,16 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
         :image="useAvatarAsLogo ? avatar : logo"
         :link="logoLink"
       />
+      <AppSearch
+        v-if="showSearchForm && open"
+        v-model="search"
+        :no-match="!containsAppsMatchingSearch(apps, search)"
+      />
     </div>
 
     <ul
       class="cm-apps"
-      :class="{ 'side-menu-apps-list--with-logo': displayLogo }"
+      :class="{ 'side-menu-apps-list--with-logo': displayLogo, 'side-menu-apps-list--with-search': showSearchForm }"
     >
       <template
         v-for="(app, key) in apps"
@@ -72,7 +73,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 import { ref, useTemplateRef, onMounted, watch } from 'vue'
 import { useConfigStore } from '../store/config.js'
 import { useNavStore } from '../store/nav.js'
-import { isAppMatchingSearch } from '../lib/search.js'
+import { containsAppsMatchingSearch, isAppMatchingSearch } from '../lib/search.js'
 import { getActiveAppId } from '../lib/app.js'
 import { orderApps } from '../lib/order.js'
 

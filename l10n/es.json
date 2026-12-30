@@ -118,7 +118,10 @@
         "Dark mode opener": "Abridor del modo oscuro",
         "Other": "Otros",
         "Support": "Soporte",
-        "Not all changes were saved: try again in a few minutes.": "No se guardaron todos los cambios: inténtalo de nuevo en unos minutos."
+        "Not all changes were saved: try again in a few minutes.": "No se guardaron todos los cambios: inténtalo de nuevo en unos minutos.",
+        "Search for an app": "Busca una aplicación",
+        "Clear the search": "Borrar la búsqueda",
+        "No app with that name.": "Ninguna aplicación con ese nombre."
     },
     "pluralForm": "nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;"
 }
