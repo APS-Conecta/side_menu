@@ -18,15 +18,29 @@
 import { defineStore } from 'pinia'
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
+import { tryUntilAnswered } from '../lib/tries.js'
 
 export const useConfigStore = defineStore('config', () => {
   let config = null
+  let request = null
   let appConfig = null
   let userConfig = null
 
+  // A failed request, or an answer that is not the settings, counts as no answer.
+  const askConfig = () =>
+    axios.get(generateUrl('/apps/side_menu/js/config')).then(
+      ({ data }) => typeof data === 'object' && data,
+      () => null,
+    )
+
   async function getConfig() {
     if (config === null) {
-      config = await axios.get(generateUrl('/apps/side_menu/js/config')).then((response) => response.data)
+      request = request || tryUntilAnswered(askConfig).finally(() => (request = null))
+      config = await request
+    }
+
+    if (config === null) {
+      throw new Error('The settings of the side menu did not arrive')
     }
 
     return config

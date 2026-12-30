@@ -93,3 +93,6 @@ export async function addApps(page, names) {
     await route.fulfill({ response, json: { items } })
   })
 }
+
+/** The $layouts and the one whose strip stays in view while the menu is closed. */
+export const allLayouts = [...layouts, ['always-visible side menu', 'always-displayed']]

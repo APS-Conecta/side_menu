@@ -94,6 +94,7 @@ OC.L10N.register("side_menu", {
     "Except the hovered app": "Excepto la aplicación sobre la que se pasa el cursor",
     "Search": "Buscar",
     "Toggle the menu": "Alternar el menú",
+    "Close the menu": "Cerrar el menú",
     "Open the documentation": "Abrir la documentación",
     "Ask the developer": "Pregúntale al desarrollador",
     "New request": "Nueva solicitud",
