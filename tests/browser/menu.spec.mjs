@@ -56,9 +56,9 @@ for (const [layout, setting] of [
 }
 
 // Each rule that fails on the settings page today, with the elements left out of it: #53 names
-// them, except the button in .cm-settings-form-appsort, which #47 removes.
+// them.
 const withoutName = {
-  'label-content-name-mismatch': '.cm-settings-form-apppicker button, .cm-settings-form-appsort button',
+  'label-content-name-mismatch': '.cm-settings-form-apppicker button',
   label: '.cm-settings-form-yesno input',
   'select-name': '.cm-settings-form-select select',
 }

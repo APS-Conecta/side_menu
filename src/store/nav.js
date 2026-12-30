@@ -18,6 +18,7 @@
 import { defineStore } from 'pinia'
 import axios from '@nextcloud/axios'
 import { generateUrl, generateOcsUrl } from '@nextcloud/router'
+import { orderApps } from '../lib/order.js'
 
 export const useNavStore = defineStore('nav', () => {
   let categories = null
@@ -42,7 +43,7 @@ export const useNavStore = defineStore('nav', () => {
 
   async function getCoreApps() {
     if (coreApps == null) {
-      coreApps = await await axios.get(generateUrl('/apps/side_menu/core/apps')).then((response) => response.data.items)
+      coreApps = await await axios.get(generateUrl('/apps/side_menu/core/apps')).then((response) => orderApps(response.data.items))
     }
 
     return coreApps
@@ -51,7 +52,10 @@ export const useNavStore = defineStore('nav', () => {
   async function getCategories() {
     if (!categories?.length) {
       request = request || axios.get(generateUrl('/apps/side_menu/nav/items')).finally(() => (request = null))
-      categories = (await request).data.items
+      categories = (await request).data.items.map((category) => ({
+        ...category,
+        apps: Object.fromEntries(orderApps(Object.values(category.apps)).map((app) => [app.id, app])),
+      }))
     }
 
     return categories

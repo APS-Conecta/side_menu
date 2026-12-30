@@ -59,7 +59,7 @@ class CoreController extends Controller
             ]);
         }
 
-        $apps = $this->appRepository->getOrderedApps($user);
+        $apps = $this->appRepository->getOrderedApps();
         $keys = ['id', 'name', 'category', 'href', 'icon'];
 
         foreach ($apps as &$app) {

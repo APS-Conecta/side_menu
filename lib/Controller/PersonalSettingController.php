@@ -72,7 +72,7 @@ class PersonalSettingController extends Controller
             }
         }
 
-        if (in_array($name, ['target-blank-apps', 'top-menu-apps', 'top-side-menu-apps', 'apps-order'], true)) {
+        if (in_array($name, ['target-blank-apps', 'top-menu-apps', 'top-side-menu-apps'], true)) {
             $doSave = true;
             $data = json_decode($value, true);
 
@@ -119,7 +119,6 @@ class PersonalSettingController extends Controller
         ];
 
         $arrays = [
-            'apps-order',
             'target-blank-apps',
             'top-menu-apps',
             'top-side-menu-apps',
@@ -132,7 +131,6 @@ class PersonalSettingController extends Controller
         $defaults = [
             'enabled' => $this->configProxy->getAppValue('default-enabled', '1'),
             'target-blank-mode' => '1',
-            'apps-order' => '[]',
             'target-blank-apps' => '[]',
             'top-menu-apps' => '[]',
             'top-side-menu-apps' => '[]',

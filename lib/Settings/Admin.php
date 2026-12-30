@@ -125,7 +125,6 @@ class Admin implements ISettings
                 'top-menu-mouse-over-hidden-label',
                 '0'
             ),
-            'apps-order' => $this->config->getAppValueArray('apps-order', '[]'),
             'ordered-apps' => $this->appRepository->getOrderedApps(),
             'top-side-menu-apps' => $this->config->getAppValueArray('top-side-menu-apps', '[]'),
             'default-enabled' => $this->config->getAppValue('default-enabled', '1'),

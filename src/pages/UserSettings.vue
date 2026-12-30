@@ -83,15 +83,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
             />
           </SettingValue>
         </SettingItem>
-        <SettingItem>
-          <SettingLabel
-            label="Customize sorting"
-            :top="true"
-          />
-          <SettingValue>
-            <FormAppSort v-model="config['apps-order']" />
-          </SettingValue>
-        </SettingItem>
       </SettingsSection>
 
       <SettingsSection>
@@ -119,7 +110,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 import { NcContent, NcAppContent, NcButton } from '@nextcloud/vue'
 import { ref, onMounted } from 'vue'
 import { useConfigStore } from '../store/config.js'
-import { FormSelect, FormYesNo, FormAppPicker, FormAppSort } from '../components/settings/form'
+import { FormSelect, FormYesNo, FormAppPicker } from '../components/settings/form'
 import { SettingsSection, SettingItem, SettingLabel, SettingValue, SectionTitle, ExternalLink, UserSaveButton } from '../components/settings'
 
 const config = ref(null)
