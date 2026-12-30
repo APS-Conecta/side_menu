@@ -21,6 +21,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
         v-if="!expanded"
         v-model="model"
         :multiple="multiple"
+        :aria-labelledby="labelId"
       >
         <option
           v-if="!required"
@@ -52,9 +53,15 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 <script setup>
 import { NcCheckboxRadioSwitch } from '@nextcloud/vue'
+import { inject } from 'vue'
 
 const model = defineModel({ type: [Number, String, Array, null] })
 const { options, expanded } = defineProps({
+  labelId: {
+    type: String,
+    required: false,
+    default: () => inject('settingLabelId', undefined),
+  },
   options: {
     type: Array,
     required: true,
