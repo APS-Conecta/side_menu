@@ -17,7 +17,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 <template>
   <div class="cm-settings-form-appcategory">
     <NcButton
-      aria-label="t('side_menu', 'Customize')"
       variant="primary"
       @click="openModal"
     >
@@ -32,14 +31,12 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
       <div class="modal__content">
         <div class="menu">
           <NcButton
-            aria-label="t('side_menu', 'Categories')"
             :variant="section === 'cats' ? 'primary' : 'secondary'"
             @click="setSection('cats')"
           >
             {{ t('side_menu', 'Categories') }}
           </NcButton>
           <NcButton
-            aria-label="t('side_menu', 'Applications')"
             :variant="section === 'apps' ? 'primary' : 'secondary'"
             @click="setSection('apps')"
           >
@@ -108,13 +105,14 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
                     :src="item.icon"
                     :alt="item.name"
                   />
-                  {{ item.name }}
+                  <span :id="`cm-settings-label-${item.id}`">{{ item.name }}</span>
                 </td>
                 <td width="50%">
                   <FormSelect
                     v-model="appsCategoriesCustom[item.id]"
                     :options="getOptions(categoriesCustom)"
                     :required="false"
+                    :label-id="`cm-settings-label-${item.id}`"
                   />
                 </td>
               </tr>

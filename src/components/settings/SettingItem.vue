@@ -24,6 +24,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 </template>
 
 <script setup>
+import { provide, useId } from 'vue'
+
 const { disabled } = defineProps({
   disabled: {
     type: Boolean,
@@ -31,6 +33,9 @@ const { disabled } = defineProps({
     default: false,
   },
 })
+
+// SettingLabel gives this id to its text, and the control of the row takes its name from there.
+provide('settingLabelId', `cm-settings-label-${useId()}`)
 </script>
 
 <style scoped>

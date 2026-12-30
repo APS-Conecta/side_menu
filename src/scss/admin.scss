@@ -15,6 +15,16 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+// Nextcloud makes a page's NcContent as wide as the window, and fixed. Ours sits inside the one of
+// the settings, beside their navigation: that width would pass the window's right edge. In the flow
+// it needs a height, so that a long section scrolls beside the menu's own navigation: the settings
+// page's height, less the same again for what is above the box.
+.app-side_menu {
+  position: relative !important;
+  width: 100% !important;
+  height: calc(100vh - 2 * (var(--header-height) + var(--body-container-margin))) !important;
+}
+
 .cm-settings-nav {
     padding-top: 30px !important;
 }
