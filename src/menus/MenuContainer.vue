@@ -52,6 +52,7 @@ import { ref, onMounted, watch } from 'vue'
 import { useConfigStore } from '../store/config.js'
 import { useNavStore } from '../store/nav.js'
 import { createElement } from '../lib/dom.js'
+import { tryUntilAnswered } from '../lib/tries.js'
 import { translate as t } from '@nextcloud/l10n'
 
 import SimpleSideMenu from './SimpleSideMenu'
@@ -76,6 +77,8 @@ const loadApps = async () => {
   hasApps.value = apps?.length > 0
   // With no answer the button is there too: opening the menu asks for the list again.
   hasOpener.value = hasOpener.value || hasApps.value || apps === null
+
+  return hasApps.value
 }
 
 // The list that a button of the menu has open. @nextcloud/vue draws it at the end of <body> and
@@ -139,7 +142,7 @@ const createOpener = () => {
 
   const opener = createElement('button', {
     class: 'cm-opener',
-    'arial-label': t('side_menu', 'Toggle the menu'),
+    'aria-label': t('side_menu', 'Toggle the menu'),
     html: `<span>${t('side_menu', 'Toggle the menu')}</span>`,
   })
 
@@ -201,9 +204,6 @@ onMounted(async () => {
     true,
   )
 
-  for (const delay of [0, 2000, 5000, 15000]) {
-    await new Promise((resolve) => setTimeout(resolve, delay))
-    await (hasApps.value || loadApps())
-  }
+  await tryUntilAnswered(() => hasApps.value || loadApps())
 })
 </script>

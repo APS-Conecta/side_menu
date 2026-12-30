@@ -44,6 +44,13 @@ test('the top bar shows its apps after a blocked settings request and an answer 
   await expect(visibleButton(page)).toBeVisible()
 })
 
+test('with the first request for the list of apps blocked, the menu comes without a click', async ({ page }) => {
+  await page.route('**/apps/side_menu/nav/items', (route) => route.abort(), { times: 1 })
+  await signIn(page)
+  await expect(visibleButton(page)).toBeVisible()
+  await expect(page.locator('#side-menu')).toBeAttached()
+})
+
 test('with every settings request blocked, the page tries four times, works and shows no menu', async ({ page }) => {
   let tries = 0
   await page.clock.install()
@@ -54,7 +61,7 @@ test('with every settings request blocked, the page tries four times, works and 
   await signIn(page)
   await expect.poll(() => tries, { timeout: 30_000 }).toBe(4)
 
-  await page.getByRole('button', { name: 'Menú de ajustes' }).click()
+  await page.getByRole('button', { name: 'Menú de configuraciones' }).click()
   await expect(page.getByRole('link', { name: 'Cerrar sesión' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.locator('#side-menu, .cm-opener')).toHaveCount(0)
@@ -62,7 +69,7 @@ test('with every settings request blocked, the page tries four times, works and 
   await expect(page.locator('#app-menu-container').getByRole('link')).toHaveCount(0)
 
   await page.clock.fastForward(60_000)
-  await page.getByRole('button', { name: 'Menú de ajustes' }).click()
+  await page.getByRole('button', { name: 'Menú de configuraciones' }).click()
   await expect(page.getByRole('link', { name: 'Cerrar sesión' })).toBeVisible()
   expect(tries).toBe(4)
 })
