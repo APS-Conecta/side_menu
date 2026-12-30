@@ -60,7 +60,12 @@ for (const [section, controls] of Object.entries({
 
     if (section === 'Categorías') {
       await page.getByRole('button', { name: 'Personalizar', exact: true }).click()
-      await expectNamed(page, '.cm-settings-form-appcategory-modal', {
+      const window = '.cm-settings-form-appcategory-modal'
+      // The window and its backdrop fade in: until then, its texts lack contrast.
+      for (const layer of [window, `${window} .modal-wrapper`]) {
+        await expect(page.locator(layer)).toHaveCSS('opacity', '1')
+      }
+      await expectNamed(page, window, {
         button: { Categorías: 1, Aplicaciones: 1 },
         combobox: { Archivos: 1, Fotos: 1 },
       })
