@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 APS Conecta
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# The browser test of tests/browser: this branch's menu, built, in headless Chromium on a
+# throwaway Nextcloud 34.
+name: Browser
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && npm run build
+      - run: npm ci --ignore-scripts
+        working-directory: tests/browser
+      - run: npx playwright install --only-shell chromium
+        working-directory: tests/browser
+        timeout-minutes: 5
+      - run: npm test --prefix tests/browser
+      - name: The failed tests' traces and the server's log
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-test-results
+          path: tests/browser/test-results/
+          if-no-files-found: ignore

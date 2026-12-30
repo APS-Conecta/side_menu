@@ -5,3 +5,5 @@
 # Built, never committed: the release builds js/ before it packs, and the packer refuses a
 # committed bundle.
 /js/
+/tests/browser/node_modules/
+/tests/browser/test-results/
