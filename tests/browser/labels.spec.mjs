@@ -29,7 +29,9 @@ for (const [layout, setting] of allLayouts) {
     await signIn(page)
     await visibleButton(page).click()
     await expect(page.locator('#side-menu').getByRole('textbox')).toBeVisible()
-    const names = await page.locator('.cm-opener').evaluateAll((buttons) => buttons.map((button) => [button.getAttribute('aria-label'), button.textContent.trim()]))
+    const names = await page
+      .locator('.cm-opener')
+      .evaluateAll((buttons) => buttons.map((button) => [button.getAttribute('aria-label'), button.textContent.trim()]))
     const toggle = ['Alternar el menú', 'Alternar el menú']
     expect(names).toEqual(setting === 'big-menu' ? [toggle, ['Cerrar el menú', 'Cerrar el menú'], toggle] : [toggle, toggle])
   })
