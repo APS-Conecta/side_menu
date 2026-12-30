@@ -146,13 +146,15 @@ test('a saved week that is still to come changes no score, and one that cannot b
 test("a request for an app that is not the person's, with no session or with no request token changes nothing", async ({ page, playwright, baseURL, newPerson }) => {
   await signIn(page, newPerson(), password)
   await expectScores(page, { dashboard: 1 })
-  occ('app:enable', 'photos', '--groups', 'admin')
+  occ('app:enable', 'office', '--groups', 'admin')
   try {
-    for (const app of ['photos', 'settings', 'no-such-app', undefined]) {
+    for (const app of ['office', 'settings', 'no-such-app', undefined]) {
       await ask(page, 'POST', app)
     }
   } finally {
-    occ('app:enable', 'photos')
+    // Enabling alone would leave it to the group: it is enabled already.
+    occ('app:disable', 'office')
+    occ('app:enable', 'office')
   }
   const use = { data: { app: 'files' } }
   const nobody = await playwright.request.newContext({ baseURL })
