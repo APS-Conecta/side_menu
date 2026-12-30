@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 APS Conecta
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { accessibilityFailures, expect, openMenu, signIn, test } from './support.mjs'
+import { accessibilityFailures, appNames, expect, layouts, openMenu, signIn, test } from './support.mjs'
 
 const accented = 'Epidemiología'
 
@@ -20,11 +20,7 @@ const bottomOf = async (locator) => {
   return y + height
 }
 
-for (const [layout, setting] of [
-  ['plain side menu', null],
-  ['side menu with categories', 'side-with-categories'],
-  ['wide menu', 'big-menu'],
-]) {
+for (const [layout, setting] of layouts) {
   test.describe(layout, () => {
     test.beforeEach(async ({ page, setSetting }) => {
       if (setting) {
@@ -41,7 +37,7 @@ for (const [layout, setting] of [
       const box = menu.getByRole('textbox', { name: 'Busca una aplicación', exact: true })
       const clear = menu.getByRole('button', { name: 'Borrar la búsqueda', exact: true })
       await expect(apps.filter({ hasText: accented })).toHaveCount(1)
-      const all = await apps.allInnerTexts()
+      const all = (await apps.allInnerTexts()).map((name) => name.trim())
       expect(all.length).toBeGreaterThan(1)
       await expect(box).toHaveAttribute('placeholder', 'Busca una aplicación')
       await expect(clear).toHaveCount(0)
@@ -51,7 +47,7 @@ for (const [layout, setting] of [
         await expect(apps).toHaveText([accented])
         await box.press('Enter')
         await clear.click()
-        await expect(apps).toHaveText(all.map((name) => name.trim()))
+        await expect(apps).toHaveText(all)
         await expect(box).toHaveValue('')
         await expect(box).toBeFocused()
         await expect(clear).toHaveCount(0)
@@ -94,7 +90,7 @@ for (const [layout, setting] of [
       const menu = await openMenu(page)
       const served = await (await page.request.get('/index.php/apps/side_menu/nav/items')).json()
       const names = served.items.flatMap(({ apps }) => Object.values(apps).map(({ name }) => name))
-      await expect.poll(async () => (await menu.getByRole('listitem').allInnerTexts()).map((name) => name.trim()).sort()).toEqual([...names, accented].sort())
+      await expect.poll(() => appNames(menu)).toEqual([...names, accented].sort())
       await expect(menu.getByRole('textbox')).toHaveCount(0)
     })
   })

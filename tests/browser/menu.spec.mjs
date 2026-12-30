@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 APS Conecta
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { accessibilityFailures, expect, menuButton, openMenu, signIn, test } from './support.mjs'
+import { accessibilityFailures, appNames, expect, layouts, menuButton, openMenu, signIn, test } from './support.mjs'
 
 test('the menu button opens and closes the menu, and the focus returns to it', async ({ page }) => {
   await signIn(page)
@@ -28,11 +28,7 @@ test('an app of the menu opens', async ({ page }) => {
   await expect(page).toHaveURL(/\/apps\/photos\//)
 })
 
-for (const [layout, setting] of [
-  ['plain side menu', null],
-  ['side menu with categories', 'side-with-categories'],
-  ['wide menu', 'big-menu'],
-]) {
+for (const [layout, setting] of layouts) {
   test(`the ${layout} lists the person's apps, finds one by name and is accessible`, async ({ page, setSetting }) => {
     if (setting) {
       setSetting(setting, '1')
@@ -42,16 +38,15 @@ for (const [layout, setting] of [
     await expect(menu.getByRole('heading', { name: 'Multimedia' })).toHaveCount(setting ? 1 : 0)
 
     const apps = menu.getByRole('listitem')
-    const names = async () => (await apps.allInnerTexts()).map((name) => name.trim()).sort()
     const navigation = await page.request.get('/ocs/v2.php/core/navigation/apps?format=json', { headers: { 'OCS-APIRequest': 'true' } })
     const all = (await navigation.json()).ocs.data.map((app) => app.name).sort()
-    await expect.poll(names).toEqual(all)
+    await expect.poll(() => appNames(menu)).toEqual(all)
     expect(await accessibilityFailures(page, '#side-menu')).toEqual([])
 
     await menu.getByRole('textbox').fill('foto')
     await expect(apps).toHaveText(['Fotos'])
     await menu.getByRole('textbox').fill('')
-    await expect.poll(names).toEqual(all)
+    await expect.poll(() => appNames(menu)).toEqual(all)
   })
 }
 
