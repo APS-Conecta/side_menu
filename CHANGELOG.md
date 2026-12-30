@@ -4,6 +4,60 @@ Upstream's own changelog follows below the line, verbatim. This fork's entries s
 
 ## [Unreleased] (APS Conecta)
 
+## 6.3.0 — upstream 6.2.1 (APS Conecta)
+
+### Added
+
+- Every pull request opens the menu in a real browser, on a throwaway Nextcloud 34: it opens and
+  closes with its button and with Ctrl+O, an app opens, the three layouts list the apps and search
+  them, and the open menu and each person's settings page pass an accessibility check (#44).
+- A button beside the search box of the plain side menu, «Ordenar las aplicaciones», with «Por
+  nombre» and «Más usadas». «Más usadas» lists the person's Nextcloud default app first and the
+  rest by that person's own recent use, with ties by name. The choice is saved at once for the
+  person, on any computer, also where an administrator forces the menu's configuration (#48).
+- Escape and a click outside close the menu, in its three layouts and when it is always visible.
+  After Escape the focus returns to where it was; after a click it stays where the person clicked
+  (#49).
+- The menu counts which apps each person uses, for the order by use. Entering an app from anywhere
+  counts once, and each week that passes lowers what is counted. Each person reads only their own
+  scores, and no date or time of a use is stored (#52).
+
+### Changed
+
+- The menu's search box looks like the one in Nextcloud's top bar and ignores accents:
+  «epidemiologia» finds Epidemiología. It has a button that clears it, and with no match the menu
+  says «Ninguna aplicación con ese nombre.». The three layouts share it (#45).
+- In the plain side menu the logo sits beside the menu button, in one row of 50 px, and the list
+  starts 94 px from the top with rows of 40 px: 15 apps fit in a window of 1280 × 720. The logo is
+  the image `apps/side_menu/img/logo-horizontal.svg` of the active theme, or theming's logo when
+  the theme has none. The settings button sits at the right of that row (#46).
+- The current app's highlight in the plain side menu is rounded, with a margin at its sides, and
+  its name is bold. The colour that an administrator has set for it still wins (#46).
+- The menu lists the person's Nextcloud default app first and the rest by name, in Spanish order.
+  The apps kept in the top bar, and those of each category in the other two layouts, go by name
+  (#47).
+- In the plain side menu the focus of the keyboard shows as a whole ring in the menu's text colour,
+  also with a theme that draws its own (#62).
+
+### Fixed
+
+- The menu button and the top bar's apps come without a reload when the menu's settings do not
+  arrive at first. The page asks for them three more times at most, with waits of 2, 5 and 15
+  seconds, as it does for the list of apps (#37).
+- The buttons that open and close the menu have their label for screen readers, and the one that
+  closes the wide menu is in Spanish: «Cerrar el menú» (#37).
+- On both settings pages of the menu, a screen reader says the text of every button that opens a
+  window, and the row's label for each switch, drop-down list and slider. Five buttons were read
+  as code (#53).
+- On the administrator's page of the menu, the line about Ctrl+O wraps instead of being cut at the
+  right edge, and in a 1280 px window both settings pages fit beside the settings' navigation
+  (#53).
+
+### Removed
+
+- The list to drag apps leaves the person's settings page and the administrator's. A saved
+  `apps-order` stays in the database and nothing reads or writes it (#47).
+
 ## 6.2.3 — upstream 6.2.1 (APS Conecta)
 
 ### Changed
