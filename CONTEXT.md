@@ -35,5 +35,7 @@ _Avoid_: brand patch, fork customisation
 
 **Order**:
 How the side menu lists a person's apps, one per person: by name or by use. By name, the
-person's Nextcloud default app goes first and the rest follow in Spanish order. By use arrives
-with #48.
+person's Nextcloud default app goes first and the rest follow in Spanish order. By use, the default
+app stays first, the rest follow by the person's own **Use**, and those used the same go by name.
+Each person chooses in the plain side menu, by name until then, also where an administrator forces
+the menu's configuration.

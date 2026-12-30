@@ -74,11 +74,13 @@ class JsController extends Controller
         $isForced = $this->config->getAppValueBool('force', '0');
         $addLogoLink = $this->config->getAppValueBool('add-logo-link', '1');
         $defaultApp = null;
+        $order = 'name';
         $avatar = null;
         $settings = null;
 
         if ($this->user) {
             $defaultApp = $this->navigationManager->getDefaultEntryIdForUser($this->user);
+            $order = $this->config->getUserValue($this->user, 'order', 'name');
             $userTopMenuApps = $this->config->getUserValueArray($this->user, 'top-menu-apps', '[]');
             $userTopSideMenuApps = $this->config->getUserValueArray($this->user, 'top-side-menu-apps', '[]');
 
@@ -141,6 +143,7 @@ class JsController extends Controller
             'big-menu' => $this->config->getAppValueBool('big-menu', '0'),
             'big-menu-hidden-apps' => $this->config->getAppValueArray('big-menu-hidden-apps', '[]'),
             'default-app' => $defaultApp,
+            'order' => $order,
             'avatar' => $avatar,
             'top-menu-apps' => $topMenuApps,
             'top-side-menu-apps' => $topSideMenuApps,

@@ -18,6 +18,7 @@
 import { defineStore } from 'pinia'
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
+import { translate as t } from '@nextcloud/l10n'
 import { tryUntilAnswered } from '../lib/tries.js'
 
 export const useConfigStore = defineStore('config', () => {
@@ -46,6 +47,18 @@ export const useConfigStore = defineStore('config', () => {
     return config
   }
 
+  /** Saves the person's order of the apps. When that fails it says so, and answers the order that is saved. */
+  async function saveOrder(order) {
+    try {
+      await axios.post(generateUrl('/apps/side_menu/user/valueSet'), { name: 'order', value: order })
+      config.order = order
+    } catch {
+      window.OCP.Toast.error(t('side_menu', 'Not all changes were saved: try again in a few minutes.'))
+    }
+
+    return config.order
+  }
+
   async function getAppConfig() {
     if (appConfig === null) {
       appConfig = await axios.get(generateUrl('/apps/side_menu/admin/config')).then((response) => response.data)
@@ -64,6 +77,7 @@ export const useConfigStore = defineStore('config', () => {
 
   return {
     getConfig,
+    saveOrder,
     getAppConfig,
     getUserConfig,
   }

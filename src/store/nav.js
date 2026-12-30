@@ -25,6 +25,7 @@ export const useNavStore = defineStore('nav', () => {
   let apps = null
   let coreApps = null
   let request = null
+  let scores = null
 
   async function getApps() {
     if (!apps?.length) {
@@ -61,9 +62,22 @@ export const useNavStore = defineStore('nav', () => {
     return categories
   }
 
+  /** The person's score of each app by its id, asked for once per page; none when they do not arrive. */
+  function getScores() {
+    scores =
+      scores ||
+      axios.get(generateUrl('/apps/side_menu/use')).then(
+        ({ data }) => data,
+        () => ({}),
+      )
+
+    return scores
+  }
+
   return {
     getApps,
     getCoreApps,
     getCategories,
+    getScores,
   }
 })

@@ -86,12 +86,12 @@ for (const [layout, setting] of layouts) {
   })
 }
 
-test('the search box has a row of its own between the logo and the list, and shows the focus', async ({ page }) => {
+test('the search box and the order button have a row of their own between the logo and the list, and the box shows the focus', async ({ page }) => {
   await signIn(page)
   const menu = await openMenu(page)
   const box = menu.locator('.cm-search-box')
   const { x, y, width, height } = await box.boundingBox()
-  expect({ x, width, height }).toEqual({ x: 8, width: 274, height: 34 })
+  expect({ x, width, height }).toEqual({ x: 8, width: 234, height: 34 })
   expect(await bottomOf(menu.locator('.cm-logo img'))).toBeLessThanOrEqual(y)
   expect((await menu.getByRole('list').boundingBox()).y).toBe(y + height + 8)
 

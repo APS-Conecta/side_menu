@@ -36,6 +36,7 @@ for (const [layout, setting] of layouts) {
     await signIn(page)
     const menu = await openMenu(page)
     await expect(menu.getByRole('heading', { name: 'Multimedia' })).toHaveCount(setting ? 1 : 0)
+    await expect(menu.getByRole('button', { name: 'Ordenar las aplicaciones' })).toHaveCount(setting ? 0 : 1)
 
     const apps = menu.getByRole('listitem')
     const navigation = await page.request.get('/ocs/v2.php/core/navigation/apps?format=json', { headers: { 'OCS-APIRequest': 'true' } })

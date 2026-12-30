@@ -131,7 +131,7 @@ for (const [state, settings, shown] of [
     await signIn(page)
     const menu = await openMenu(page, () => page.keyboard.press('Control+o'))
     await expectHeader(menu, shown)
-    expect((await menu.getByRole('list').boundingBox()).y).toBe(shown.includes('search') ? 94 : 50)
+    expect((await menu.getByRole('list').boundingBox()).y).toBe(94)
     if (shown.includes('settings')) {
       const { x, width } = await menu.getByRole('link', { name: 'Ajustes' }).boundingBox()
       expect(x + width).toBe(282)
