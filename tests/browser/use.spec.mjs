@@ -2,23 +2,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { randomUUID } from 'node:crypto'
-import { expect, layouts, menuButton, occ, openMenu, signIn, test as base } from './support.mjs'
+import { expect, layouts, menuButton, occ, openMenu, signIn, test } from './support.mjs'
 
 const password = 'sample-person'
 
-const test = base.extend({
-  /** Creates a person with no use of any app; after the test the person is deleted. */
-  newPerson: async ({}, use) => {
-    const people = []
-    await use(() => {
-      const person = `person-${randomUUID()}`
-      occ('user:add', '--password-from-env', person)
-      people.push(person)
-      return person
-    })
-    people.forEach((person) => occ('user:delete', person))
-  },
-})
+/**
+ * Creates a person with no use of any app. The person stays until run.sh removes the instance: its
+ * SQLite fails `occ user:delete` as locked while a page left open still writes.
+ */
+function newPerson() {
+  const person = `person-${randomUUID()}`
+  occ('user:add', '--password-from-env', person)
+  return person
+}
 
 /** Sends $method to the menu's route of the uses, with Nextcloud's request token, as the page's person. */
 const ask = (page, method, app, query = '') =>
@@ -50,7 +46,7 @@ function changeWeek(person, change) {
 }
 
 for (const [layout, setting] of layouts) {
-  test(`with the ${layout}, an app opened from the menu and one from a direct link count one use each`, async ({ page, newPerson, setSetting }) => {
+  test(`with the ${layout}, an app opened from the menu and one from a direct link count one use each`, async ({ page, setSetting }) => {
     if (setting) {
       setSetting(setting, '1')
     }
@@ -63,7 +59,7 @@ for (const [layout, setting] of layouts) {
   })
 }
 
-test('reloading an app and moving inside it are the same use, and coming back from another app is a new one', async ({ page, newPerson }) => {
+test('reloading an app and moving inside it are the same use, and coming back from another app is a new one', async ({ page }) => {
   await signIn(page, newPerson(), password)
   await openApp(page, 'files', { dashboard: 1, files: 1 })
   await page.reload()
@@ -77,7 +73,7 @@ test('reloading an app and moving inside it are the same use, and coming back fr
   await expectScores(page, { dashboard: 2, files: 2 })
 })
 
-test('a page that the browser brings back whole counts its app', async ({ page, newPerson }) => {
+test('a page that the browser brings back whole counts its app', async ({ page }) => {
   await signIn(page, newPerson(), password)
   await openApp(page, 'files', { dashboard: 1, files: 1 })
   // Chromium keeps no whole page under Playwright: this is the event with which it brings one
@@ -89,7 +85,7 @@ test('a page that the browser brings back whole counts its app', async ({ page, 
   await expectScores(page, { dashboard: 1, files: 2 })
 })
 
-test('each person has their own scores, and an administrator reads only their own', async ({ page, browser, newPerson }) => {
+test('each person has their own scores, and an administrator reads only their own', async ({ page, browser }) => {
   const person = newPerson()
   const administrator = newPerson()
   occ('group:adduser', 'admin', administrator)
@@ -105,7 +101,7 @@ test('each person has their own scores, and an administrator reads only their ow
   await expectScores(page, { dashboard: 1, files: 1 })
 })
 
-test('the next person who signs in on the same tab starts anew', async ({ page, context, newPerson }) => {
+test('the next person who signs in on the same tab starts anew', async ({ page, context }) => {
   await signIn(page, newPerson(), password)
   await expectScores(page, { dashboard: 1 })
   await context.clearCookies()
@@ -113,7 +109,7 @@ test('the next person who signs in on the same tab starts anew', async ({ page, 
   await expectScores(page, { dashboard: 1 })
 })
 
-test('an app opened once today scores more than one opened three times eight weeks ago', async ({ page, newPerson }) => {
+test('an app opened once today scores more than one opened three times eight weeks ago', async ({ page }) => {
   const person = newPerson()
   await signIn(page, person, password)
   await openApp(page, 'photos', { dashboard: 1, photos: 1 })
@@ -129,7 +125,7 @@ test('an app opened once today scores more than one opened three times eight wee
   await openApp(page, 'activity', { dashboard: old, photos: old, files: 1, activity: 1 })
 })
 
-test('a saved week that is still to come changes no score, and one that cannot be read starts them anew', async ({ page, newPerson }) => {
+test('a saved week that is still to come changes no score, and one that cannot be read starts them anew', async ({ page }) => {
   const person = newPerson()
   await signIn(page, person, password)
   await expectScores(page, { dashboard: 1 })
@@ -139,12 +135,7 @@ test('a saved week that is still to come changes no score, and one that cannot b
   await openApp(page, 'photos', { photos: 1 })
 })
 
-test("a request for an app that is not the person's, with no session or with no request token changes nothing", async ({
-  page,
-  playwright,
-  baseURL,
-  newPerson,
-}) => {
+test("a request for an app that is not the person's, with no session or with no request token changes nothing", async ({ page, playwright, baseURL }) => {
   await signIn(page, newPerson(), password)
   await expectScores(page, { dashboard: 1 })
   occ('app:enable', 'office', '--groups', 'admin')
@@ -169,7 +160,7 @@ test("a request for an app that is not the person's, with no session or with no 
   await expectScores(page, { dashboard: 1, files: 1 })
 })
 
-test('with the request blocked, the app and the menu work and no error is shown', async ({ page, newPerson }) => {
+test('with the request blocked, the app and the menu work and no error is shown', async ({ page }) => {
   const errors = []
   const blocked = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -188,13 +179,13 @@ test('with the request blocked, the app and the menu work and no error is shown'
   expect(errors).toEqual([])
 })
 
-test("with the administrator's configuration forced, uses still count", async ({ page, newPerson, setSetting }) => {
+test("with the administrator's configuration forced, uses still count", async ({ page, setSetting }) => {
   setSetting('force', '1')
   await signIn(page, newPerson(), password)
   await openApp(page, 'files', { dashboard: 1, files: 1 })
 })
 
-test('while the person has the menu off, nothing counts', async ({ page, newPerson }) => {
+test('while the person has the menu off, nothing counts', async ({ page }) => {
   const person = newPerson()
   occ('user:setting', person, 'side_menu', 'enabled', '0')
   await signIn(page, person, password)
