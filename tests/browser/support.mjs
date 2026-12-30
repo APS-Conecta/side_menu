@@ -26,12 +26,12 @@ export const test = base.extend({
 
 /**
  * Signs $user in: the sample person (post-installation.sh creates it) or `admin`, whose passwords
- * are their names. The page is then their default app.
+ * are their names, or another person with their $password. The page is then their default app.
  */
-export async function signIn(page, user = 'sample-person') {
+export async function signIn(page, user = 'sample-person', password = user) {
   await page.goto('/login')
   await page.locator('input[name=user]').fill(user)
-  await page.locator('input[name=password]').fill(user)
+  await page.locator('input[name=password]').fill(password)
   await page.locator('button[type=submit]').click()
   await page.waitForURL('**/apps/**')
 }
