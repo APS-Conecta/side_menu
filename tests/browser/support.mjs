@@ -79,3 +79,17 @@ export const layouts = [
 
 /** The names of the apps that $menu shows, sorted. */
 export const appNames = async (menu) => (await menu.getByRole('listitem').allInnerTexts()).map((name) => name.trim()).sort()
+
+/** Adds an app for each of $names, which a plain Nextcloud lacks, to the menu's list. */
+export async function addApps(page, names) {
+  await page.route('**/apps/side_menu/nav/items', async (route) => {
+    const response = await route.fetch()
+    const { items } = await response.json()
+    const { apps } = items[0]
+    const sample = Object.values(apps)[0]
+    for (const name of names) {
+      apps[name] = { ...sample, id: name, name }
+    }
+    await route.fulfill({ response, json: { items } })
+  })
+}
