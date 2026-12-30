@@ -16,7 +16,11 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 -->
 <template>
   <template v-if="display && hasApps">
-    <PageLoader v-if="hasPageLoader" />
+    <!-- The bar lies over the menu's top edge: a click there is the menu's. -->
+    <PageLoader
+      v-if="hasPageLoader"
+      style="pointer-events: none"
+    />
     <TopWideMenu
       v-if="display === 'big-menu'"
       id="side-menu"
@@ -74,6 +78,16 @@ const loadApps = async () => {
   hasOpener.value = hasOpener.value || hasApps.value || apps === null
 }
 
+// The list that a button of the menu has open. @nextcloud/vue draws it at the end of <body> and
+// marks the button.
+const getOpenList = () => {
+  const button = document.querySelector('#side-menu [data-popper-shown]')
+
+  return document.getElementById(button?.getAttribute('aria-controls'))?.closest('.v-popper__popper')
+}
+
+const isInMenu = (element) => Boolean(element?.closest('#side-menu') || getOpenList()?.contains(element))
+
 const toggleMenu = async (value) => {
   if (value && !hasApps.value) {
     await loadApps()
@@ -84,7 +98,7 @@ const toggleMenu = async (value) => {
   if (isOpen.value) {
     previousFocus = document.activeElement
     window.setTimeout(() => document.querySelector('#side-menu.open .cm-app a')?.focus())
-  } else if (document.activeElement.closest('#side-menu')) {
+  } else if (isInMenu(document.activeElement)) {
     previousFocus?.focus()
   }
 }
@@ -94,8 +108,21 @@ const openMenu = () => {
   isOpen.value = hasApps.value
 }
 
+// The pointer going from the menu into its open list has not left it yet.
 const closeMenu = () => {
-  toggleMenu(false)
+  const list = getOpenList()
+
+  if (list?.matches(':hover')) {
+    list.addEventListener('mouseleave', onListLeave, { once: true })
+  } else {
+    toggleMenu(false)
+  }
+}
+
+const onListLeave = ({ relatedTarget }) => {
+  if (!isInMenu(relatedTarget)) {
+    closeMenu()
+  }
 }
 
 const createOpener = () => {
@@ -156,8 +183,23 @@ onMounted(async () => {
     if ((key === 'o' || key === 79) && e.ctrlKey === true) {
       e.preventDefault()
       toggleMenu(!isOpen.value)
+    } else if (key === 'Escape' && isOpen.value && !e.defaultPrevented) {
+      // What is under the menu keeps its own Escape for the next press.
+      e.stopPropagation()
+      toggleMenu(false)
     }
   })
+
+  // The press, not the click: selecting the text of the search box may end outside the menu.
+  window.document.addEventListener(
+    'mousedown',
+    ({ target }) => {
+      if (isOpen.value && !isInMenu(target)) {
+        isOpen.value = false
+      }
+    },
+    true,
+  )
 
   for (const delay of [0, 2000, 5000, 15000]) {
     await new Promise((resolve) => setTimeout(resolve, delay))
