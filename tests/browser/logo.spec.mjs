@@ -143,7 +143,9 @@ test('beside a scrollbar the strip shows whole icons, and they keep their height
     const menu = page.locator('#side-menu')
     const apps = menu.getByRole('listitem')
     await expect(apps).toHaveCount(15)
-    const list = await menu.getByRole('list').evaluate((element) => ({ right: element.getBoundingClientRect().left + element.clientWidth, scrollbar: element.offsetWidth - element.clientWidth }))
+    const list = await menu
+      .getByRole('list')
+      .evaluate((element) => ({ right: element.getBoundingClientRect().left + element.clientWidth, scrollbar: element.offsetWidth - element.clientWidth }))
     expect(list.scrollbar).toBeGreaterThan(0)
     for (const app of await apps.all()) {
       const icon = await app.locator('img').boundingBox()

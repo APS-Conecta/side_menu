@@ -20,6 +20,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
     class="cm--simplesidemenu"
     :class="{ open: open }"
     @mousemove="followPointer"
+    @touchstart.passive="isOverOpener = false"
   >
     <div class="cm-header">
       <OpenerButton
@@ -120,7 +121,8 @@ const menu = useTemplateRef('menu')
 const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
 
 // With opening on hover, the logo comes up under a pointer that is going to the top bar's button.
-// Until the pointer leaves the button's place, a press there is not the logo's.
+// Until the pointer leaves the button's place, a press there is not the logo's. A touch that begins
+// on the open menu is.
 const opensOnHover = ref(false)
 const isOverOpener = ref(false)
 

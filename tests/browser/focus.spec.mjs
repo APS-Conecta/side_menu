@@ -72,7 +72,9 @@ async function hoverButton(page, button) {
 
 /** Does $press, a click or a tap, and expects that it lands on no link. */
 async function expectNoLink(page, press) {
-  await page.evaluate(() => document.addEventListener('click', ({ target }) => (window.clickedLink = target.closest('a') !== null), { once: true, capture: true }))
+  await page.evaluate(() =>
+    document.addEventListener('click', ({ target }) => (window.clickedLink = target.closest('a') !== null), { once: true, capture: true }),
+  )
   await press()
   await expect.poll(() => page.evaluate(() => window.clickedLink)).toBe(false)
 }
@@ -84,7 +86,10 @@ const click = async (page) => {
 }
 
 for (const position of ['before', 'after']) {
-  test(`with opening on hover, a click on the menu button ${position} Nextcloud's logo stays on the page, and one on the menu's logo opens its link`, async ({ page, setSetting }) => {
+  test(`with opening on hover, a click on the menu button ${position} Nextcloud's logo stays on the page, and one on the menu's logo opens its link`, async ({
+    page,
+    setSetting,
+  }) => {
     setSetting('opener-hover', '1')
     setSetting('opener-position', position)
     await withTheme(horizontalLogo(), async () => {
@@ -116,8 +121,14 @@ test("with opening on hover, a tap on the menu button after Nextcloud's logo sta
     await signIn(page)
     await page.goto('/apps/files')
     await expect(menuButton(page)).toBeVisible()
-    await expectNoLink(page, () => menuButton(page).tap())
+    const { x, y } = await centreOf(menuButton(page))
+    await expectNoLink(page, () => page.touchscreen.tap(x, y))
     await expect(page.locator('#side-menu')).toBeVisible()
+    await expect(page).toHaveURL(/\/apps\/files/)
+
+    // The second tap in the same place begins on the menu's logo.
+    await page.touchscreen.tap(x, y)
+    await expect(page).toHaveURL(/\/apps\/dashboard\//)
     await page.close()
   })
 })
