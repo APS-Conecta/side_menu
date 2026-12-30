@@ -114,7 +114,6 @@ class AdminSettingController extends Controller
         $arrays = [
             'apps-categories-custom',
             'big-menu-hidden-apps',
-            'apps-order',
             'categories-custom',
             'categories-order',
             'target-blank-apps',
@@ -154,7 +153,6 @@ class AdminSettingController extends Controller
 
             'apps-categories-custom' => '[]',
             'big-menu-hidden-apps' => '[]',
-            'apps-order' => '[]',
             'categories-custom' => '[]',
             'categories-order' => '[]',
             'target-blank-apps' => '[]',

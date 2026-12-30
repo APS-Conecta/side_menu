@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace OCA\SideMenu\Service;
 
-use OC\User\User;
 use OCA\SideMenu\AppInfo\Application;
 use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
 use OCP\AppFramework\Http\TemplateResponse;
@@ -106,29 +105,11 @@ class AppRepository
         );
     }
 
-    public function getOrderedApps(?User $user = null): array
+    public function getOrderedApps(): array
     {
         $apps = $this->getVisibleApps();
-        $orders = $this->config->getAppValueArray('apps-order', '[]');
 
-        if (null !== $user && !$this->config->getAppValueBool('force', '0')) {
-            $userOrders = $this->config->getUserValueArray($user, 'apps-order', '[]');
-
-            if (!empty($userOrders)) {
-                $orders = $userOrders;
-            }
-        }
-
-        usort($apps, function ($a, $b) use ($orders) {
-            $ak = array_search($a['id'], $orders, true);
-            $bk = array_search($b['id'], $orders, true);
-
-            if ($ak === false || $bk === false) {
-                return strcmp($a['name'], $b['name']);
-            }
-
-            return $ak <=> $bk;
-        });
+        usort($apps, fn ($a, $b) => strcmp($a['name'], $b['name']));
 
         return $apps;
     }

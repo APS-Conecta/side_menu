@@ -24,11 +24,14 @@ export const test = base.extend({
   },
 })
 
-/** Signs the sample person in (post-installation.sh creates it); the page is then their default app. */
-export async function signIn(page) {
+/**
+ * Signs $user in: the sample person (post-installation.sh creates it) or `admin`, whose passwords
+ * are their names. The page is then their default app.
+ */
+export async function signIn(page, user = 'sample-person') {
   await page.goto('/login')
-  await page.locator('input[name=user]').fill('sample-person')
-  await page.locator('input[name=password]').fill('sample-person')
+  await page.locator('input[name=user]').fill(user)
+  await page.locator('input[name=password]').fill(user)
   await page.locator('button[type=submit]').click()
   await page.waitForURL('**/apps/**')
 }
@@ -64,6 +67,8 @@ export async function accessibilityFailures(page, region, leftOut = {}) {
   }
   return failures
 }
+
+export { occ }
 
 /** Each layout of the menu, with the administrator setting that turns it on. */
 export const layouts = [

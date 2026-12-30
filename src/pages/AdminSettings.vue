@@ -177,15 +177,6 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
             <FormAppPicker v-model="config['target-blank-apps']" />
           </SettingValue>
         </SettingItem>
-        <SettingItem>
-          <SettingLabel
-            label="Customize sorting"
-            :middle="true"
-          />
-          <SettingValue>
-            <FormAppSort v-model="config['apps-order']" />
-          </SettingValue>
-        </SettingItem>
         <AdminSaveButton :config="config" />
       </SettingsSection>
 
@@ -574,7 +565,6 @@ import {
   FormYesNo,
   FormSize,
   FormAppPicker,
-  FormAppSort,
   FormCatSort,
   FormDisplayPicker,
   FormAppCategory,
