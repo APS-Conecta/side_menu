@@ -1,49 +1,7 @@
 // SPDX-FileCopyrightText: 2026 APS Conecta
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { randomUUID } from 'node:crypto'
-import { expect, layouts, menuButton, occ, openMenu, signIn, test } from './support.mjs'
-
-const password = 'sample-person'
-
-/**
- * Creates a person with no use of any app. The person stays until run.sh removes the instance: its
- * SQLite fails `occ user:delete` as locked while a page left open still writes.
- */
-function newPerson() {
-  const person = `person-${randomUUID()}`
-  occ('user:add', '--password-from-env', person)
-  return person
-}
-
-/** Sends $method to the menu's route of the uses, with Nextcloud's request token, as the page's person. */
-const ask = (page, method, app, query = '') =>
-  page.evaluate(
-    async ([method, app, query]) => {
-      const response = await fetch(OC.generateUrl('/apps/side_menu/use') + query, {
-        method,
-        headers: { requesttoken: OC.requestToken, 'Content-Type': 'application/json' },
-        body: app && JSON.stringify({ app }),
-      })
-      return response.json()
-    },
-    [method, app, query],
-  )
-
-/** Waits until the scores of the page's person are exactly $scores. */
-const expectScores = (page, scores) => expect.poll(() => ask(page, 'GET')).toEqual(scores)
-
-/** Opens the address of $app and waits until the scores of the page's person are exactly $scores. */
-async function openApp(page, app, scores) {
-  await page.goto(`/apps/${app}/`)
-  await expectScores(page, scores)
-}
-
-/** Writes over the week that $person's scores were last brought up to date in what $change makes of it. */
-function changeWeek(person, change) {
-  const saved = JSON.parse(occ('user:setting', person, 'side_menu', 'use-scores'))
-  occ('user:setting', person, 'side_menu', 'use-scores', JSON.stringify({ ...saved, week: change(saved.week) }))
-}
+import { ask, changeWeek, expect, expectScores, layouts, menuButton, newPerson, occ, openApp, openMenu, password, signIn, test } from './support.mjs'
 
 for (const [layout, setting] of layouts) {
   test(`with the ${layout}, an app opened from the menu and one from a direct link count one use each`, async ({ page, setSetting }) => {
