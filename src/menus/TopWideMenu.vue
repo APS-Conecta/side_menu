@@ -31,10 +31,14 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
         :label="settings.name"
         :avatar="settings.avatar"
       />
-      <AppSearch v-if="showSearchForm" v-model="search" />
       <OpenerButton
         v-if="!openerHover"
         @click="$emit('close')"
+      />
+      <AppSearch
+        v-if="showSearchForm"
+        v-model="search"
+        :no-match="!items.some((category) => containsAppsMatchingSearch(category.apps, search))"
       />
     </div>
 

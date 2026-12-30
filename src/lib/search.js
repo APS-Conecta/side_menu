@@ -15,6 +15,8 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { textMatches } from '../aps/filters.js'
+
 const containsAppsMatchingSearch = (values, search) => {
   if (search.trim() === '') {
     return true
@@ -29,12 +31,6 @@ const containsAppsMatchingSearch = (values, search) => {
   return false
 }
 
-const isAppMatchingSearch = (item, search) => {
-  if (search.trim() === '') {
-    return true
-  }
-
-  return item.name.toLowerCase().includes(search.trim().toLowerCase())
-}
+const isAppMatchingSearch = (item, search) => textMatches(search, [item.name])
 
 export { containsAppsMatchingSearch, isAppMatchingSearch }
